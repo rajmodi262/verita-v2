@@ -13,6 +13,7 @@ const fixture = (name: string) =>
   readFileSync(join(__dirname, "../../test/fixtures", name), "utf-8");
 const FIXTURE = JSON.parse(fixture("case-export.json")) as {
   public_key_pem: string;
+  items: Record<string, unknown>;
   signature: { key_id: string };
 };
 const PUB = FIXTURE.public_key_pem;
@@ -149,6 +150,8 @@ it("approves, signs and shows the seal with exports", async () => {
         current = signed;
         return json(signed);
       },
+      "GET /cases/1/export.json": () =>
+        json({ ...FIXTURE, items: { ...FIXTURE.items, goaml: { schema_valid: true } } }),
       "GET /cases/1/verify-signature": () =>
         json({
           valid: true,
@@ -172,6 +175,10 @@ it("approves, signs and shows the seal with exports", async () => {
   expect(screen.getByRole("link", { name: /tampered copy/ })).toHaveAttribute(
     "href",
     "/api/v1/cases/1/export-tampered.json",
+  );
+  expect(await screen.findByRole("link", { name: "Download goAML report" })).toHaveAttribute(
+    "href",
+    "/api/v1/cases/1/export.goaml.xml",
   );
   expect(calls.some((c) => c.key === "POST /cases/1/approve")).toBe(true);
 });

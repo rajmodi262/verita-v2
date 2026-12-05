@@ -57,7 +57,13 @@ export default function CasesPage() {
                     <Link to={`/cases/${String(c.id)}`}>C-{c.id}</Link>
                   </td>
                   <td>{c.title}</td>
-                  <td>{stamp ? <Stamp tone={stamp.tone}>{stamp.label}</Stamp> : c.state}</td>
+                  <td>
+                    {stamp ? (
+                      <Stamp tone={stamp.tone}>{stamp.label}</Stamp>
+                    ) : (
+                      <span className={styles.state}>{c.state}</span>
+                    )}
+                  </td>
                   <td className={styles.mono}>{c.alerts}</td>
                   <td>{c.created_by}</td>
                   <td className={styles.mono}>{dateTime(c.updated_at)}</td>

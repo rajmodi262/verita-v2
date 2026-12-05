@@ -128,6 +128,8 @@ function SignedPanel({ detail }: { detail: CaseDetail }) {
   const keys = usePublicKeys();
   const signed = useCaseExport(detail.id, sig !== null);
   if (!sig) return null;
+  // Only cases signed with a schema-valid goAML leaf can export one (the server 409s otherwise).
+  const goaml = signed.data?.items.goaml as { schema_valid?: boolean } | undefined;
   return (
     <Panel title="Signed case file" label="Seal">
       <div className={styles.sealRow}>
@@ -178,6 +180,11 @@ function SignedPanel({ detail }: { detail: CaseDetail }) {
         <a className={styles.download} href={exportUrl(detail.id, "pdf")} download>
           Download PDF
         </a>
+        {goaml?.schema_valid ? (
+          <a className={styles.download} href={exportUrl(detail.id, "goaml")} download>
+            Download goAML report
+          </a>
+        ) : null}
         <a className={styles.downloadGhost} href={exportUrl(detail.id, "tampered")} download>
           Download a tampered copy (demo)
         </a>

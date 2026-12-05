@@ -179,10 +179,15 @@ export type PublicKey = z.infer<typeof keys>["keys"][number];
 
 const caseKey = (id: number) => ["cases", "detail", id] as const;
 
-export function exportUrl(id: number, kind: "json" | "pdf" | "tampered"): string {
-  const file =
-    kind === "pdf" ? "export.pdf" : kind === "json" ? "export.json" : "export-tampered.json";
-  return `${API_PREFIX}/cases/${String(id)}/${file}`;
+const EXPORT_FILES = {
+  json: "export.json",
+  pdf: "export.pdf",
+  goaml: "export.goaml.xml",
+  tampered: "export-tampered.json",
+} as const;
+
+export function exportUrl(id: number, kind: keyof typeof EXPORT_FILES): string {
+  return `${API_PREFIX}/cases/${String(id)}/${EXPORT_FILES[kind]}`;
 }
 
 export function useCaseMeta() {

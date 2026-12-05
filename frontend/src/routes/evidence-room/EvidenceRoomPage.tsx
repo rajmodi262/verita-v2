@@ -244,7 +244,7 @@ function DetectTab({ d }: { d: DetectSection | null }) {
         <Stat
           label="Rules incumbent F1"
           value={rules ? percent(rules.f1.value, 2) : "—"}
-          detail="six hand-written AML rules"
+          detail="seven hand-written AML rules"
           provenance={{
             formula: "Same metric for the rules baseline.",
             source: "datasets.<ds>.detect.models.rules_incumbent.test.f1",
@@ -662,7 +662,13 @@ function LineageTab({ section }: { section: DatasetSection }) {
           {section.lineage.map((r) => (
             <tr key={r.stage}>
               <th scope="row">{r.stage}</th>
-              <td className={styles.mono}>{r.git_revision ?? "—"}</td>
+              <td>
+                {r.git_revision ? (
+                  <HashText value={r.git_revision} keep={7} label={`git revision of ${r.stage}`} />
+                ) : (
+                  "—"
+                )}
+              </td>
               <td>
                 {r.config_hash ? (
                   <HashText value={r.config_hash} label={`config hash of ${r.stage}`} />
