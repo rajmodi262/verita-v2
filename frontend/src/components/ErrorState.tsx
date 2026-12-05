@@ -12,6 +12,8 @@ export interface ErrorStateProps {
 export function ErrorState({ error, onRetry }: ErrorStateProps) {
   const apiError = error instanceof ApiError ? error : null;
   const title = apiError?.message ?? "Something went wrong";
+  // Not found / forbidden / bad request will not change on a retry; timeouts and rate limits may.
+  const retryable = !apiError || apiError.status >= 500 || [408, 429].includes(apiError.status);
   return (
     <div className={styles.error} role="alert">
       <h2 className={styles.title}>{title}</h2>
@@ -21,7 +23,7 @@ export function ErrorState({ error, onRetry }: ErrorStateProps) {
           Request ID <code>{apiError.requestId}</code>
         </p>
       ) : null}
-      {onRetry ? (
+      {onRetry && retryable ? (
         <Button variant="ghost" onClick={onRetry}>
           Try again
         </Button>

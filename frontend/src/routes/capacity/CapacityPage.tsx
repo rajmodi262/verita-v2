@@ -207,7 +207,7 @@ function Headline({
       <Stat
         label="Expected missed value"
         value={usdShort(point.expected_missed_value_usd)}
-        detail={`${usd(point.expected_missed_value_usd)}; ${percent(point.value_recall)} of expected laundered value caught`}
+        detail={`${usdShort(point.expected_missed_value_usd) === usd(point.expected_missed_value_usd) ? "" : `${usd(point.expected_missed_value_usd)}; `}${percent(point.value_recall)} of expected laundered value caught`}
         provenance={{
           formula: "Σ p × amount (USD) over alerts not reviewed.",
           source: "plan.expected_missed_value_usd, plan.value_recall",

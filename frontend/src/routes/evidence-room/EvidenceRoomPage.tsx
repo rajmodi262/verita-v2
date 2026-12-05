@@ -36,6 +36,12 @@ function ci(i: Interval | undefined | null, digits = 1): string {
   return `${percent(i.value, digits)} (${percent(i.low, digits)}–${percent(i.high, digits)})`;
 }
 
+/** Just the interval, for a detail line under a stat that already shows the value. */
+function ciRange(i: Interval, digits = 1): string {
+  if (i.low == null || i.high == null) return "no CI";
+  return `95% CI ${percent(i.low, digits)}–${percent(i.high, digits)}`;
+}
+
 function Download({ name, data }: { name: string; data: unknown }) {
   const href = `data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data, null, 2))}`;
   return (
@@ -219,7 +225,7 @@ function DetectTab({ d }: { d: DetectSection | null }) {
         <Stat
           label="Laundering F1, champion"
           value={champ ? percent(champ.f1.value) : "—"}
-          detail={champ ? `95% CI ${ci(champ.f1).split(" ")[1] ?? ""}` : undefined}
+          detail={champ ? ciRange(champ.f1) : undefined}
           provenance={{
             formula:
               "Minority-class F1 at the threshold chosen on the hpo split; 6-hour block bootstrap CI.",
@@ -229,7 +235,7 @@ function DetectTab({ d }: { d: DetectSection | null }) {
         <Stat
           label="PR-AUC, champion"
           value={champ ? percent(champ.pr_auc.value) : "—"}
-          detail={champ ? ci(champ.pr_auc) : undefined}
+          detail={champ ? ciRange(champ.pr_auc) : undefined}
           provenance={{
             formula: "Area under the precision–recall curve on test.",
             source: "datasets.<ds>.detect.models.lgbm_champion.test.pr_auc",
@@ -529,7 +535,7 @@ function DefendTab({ d }: { d: DefendSection | null }) {
           label="Planted faults caught"
           tone="verified"
           value={percent(d.overall_detection.value, 2)}
-          detail={`${integer(d.overall_detection.hits)} of ${integer(d.overall_detection.total)} · ${ci(d.overall_detection, 2)}`}
+          detail={`${integer(d.overall_detection.hits)} of ${integer(d.overall_detection.total)} · ${ciRange(d.overall_detection, 2)}`}
           provenance={{
             formula:
               "Variants with one planted fault that the verifier rejects ÷ variants planted; Wilson 95% interval.",
@@ -539,7 +545,7 @@ function DefendTab({ d }: { d: DefendSection | null }) {
         <Stat
           label="False alarms"
           value={percent(d.clean_false_alarm.value)}
-          detail={`${String(d.clean_false_alarm.hits)} of ${String(d.cases)} clean narratives · ${ci(d.clean_false_alarm)}`}
+          detail={`${String(d.clean_false_alarm.hits)} of ${String(d.cases)} clean narratives · ${ciRange(d.clean_false_alarm)}`}
           provenance={{
             formula: "Clean narratives the verifier rejects ÷ clean narratives.",
             source: "datasets.<ds>.defend.clean_false_alarm",
@@ -560,7 +566,7 @@ function DefendTab({ d }: { d: DefendSection | null }) {
           value={llmRate ? percent(llmRate.value, 1) : "not run"}
           detail={
             llmRate
-              ? `${integer(llmRate.hits)} of ${integer(llmRate.total)} claims unsupported · ${ci(llmRate, 1)} · ${llmWriters}`
+              ? `${integer(llmRate.hits)} of ${integer(llmRate.total)} claims unsupported · ${ciRange(llmRate, 1)} · ${llmWriters}`
               : (d.llm.reason ?? "")
           }
           provenance={{
@@ -573,7 +579,7 @@ function DefendTab({ d }: { d: DefendSection | null }) {
           <Stat
             label="LLM drafts passing as written"
             value={percent(llmPassing.value, 1)}
-            detail={`${integer(llmPassing.hits)} of ${integer(llmPassing.total)} drafts · ${ci(llmPassing, 1)} · ${llmAttempts}`}
+            detail={`${integer(llmPassing.hits)} of ${integer(llmPassing.total)} drafts · ${ciRange(llmPassing, 1)} · ${llmAttempts}`}
             provenance={{
               formula:
                 "LLM drafts the verifier accepts with no edits ÷ drafts written. Attempts that hit provider quota wrote no draft and are not counted.",

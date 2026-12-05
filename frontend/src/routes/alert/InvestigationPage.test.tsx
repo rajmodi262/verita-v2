@@ -115,6 +115,8 @@ it("handles unknown and invalid alerts", async () => {
   api({ "GET /alerts/99": () => problem(404, "alert-not-found", "Alert not found") });
   const { unmount } = renderAt("/alerts/99");
   expect(await screen.findByRole("alert")).toHaveTextContent("Alert not found");
+  // A missing alert will not appear on a retry.
+  expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
   unmount();
   renderAt("/alerts/abc");
   expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong");

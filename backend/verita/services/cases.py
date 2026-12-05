@@ -411,10 +411,10 @@ def approval_blockers(db: Session, case: Case, user: User) -> list[str]:
     reasons = []
     if user.role != Role.MLRO:
         reasons.append("Only the MLRO approves case files.")
-    if user.id == case.created_by:
-        reasons.append("Maker-checker: you created this case, so someone else must approve it.")
-    if user.id == _submitter(db, case.id):
-        reasons.append("Maker-checker: you submitted this case, so someone else must approve it.")
+    created, submitted = user.id == case.created_by, user.id == _submitter(db, case.id)
+    if created or submitted:
+        did = " and ".join(w for w, ok in (("created", created), ("submitted", submitted)) if ok)
+        reasons.append(f"Maker-checker: you {did} this case, so someone else must approve it.")
     if case.state != CaseState.SUBMITTED:
         reasons.append(f"The case is {case.state}; only submitted cases can be approved.")
     return reasons

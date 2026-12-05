@@ -80,5 +80,5 @@ test("the maker cannot approve their own case", async ({ page }) => {
   });
   await page.getByRole("button", { name: "Submit for approval" }).click();
   await expect(page.getByRole("button", { name: "Approve and sign" })).toBeDisabled();
-  await expect(page.getByText(/Maker-checker: you created this case/)).toBeVisible();
+  await expect(page.getByText(/Maker-checker: you created and submitted this case/)).toBeVisible();
 });
