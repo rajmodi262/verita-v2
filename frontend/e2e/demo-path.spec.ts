@@ -52,7 +52,7 @@ test("alert to signed, verifiable case file", async ({ page }) => {
   const badPath = await (await bad).path();
 
   const input = page.getByLabel(/Drop a case-file JSON here/);
-  await expect(page.getByText(/published key \(loaded\)/)).toBeVisible();
+  await expect(page.getByText(/published keys?, never a key the file carries/)).toBeVisible();
   await input.setInputFiles({
     name: "case.json",
     mimeType: "application/json",
