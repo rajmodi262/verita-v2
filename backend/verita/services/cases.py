@@ -88,8 +88,8 @@ def signer() -> Signer:
 def public_keys() -> list[dict[str, str]]:
     """The current signing key first, then keys retired by rotation (``<keys>/retired/*.pem``)."""
     current = signer()
-    assert RUNTIME.settings is not None  # signer() configured it  # noqa: S101
-    retired = retired_keys(RUNTIME.settings.public_key_path.parent / "retired")
+    settings = RUNTIME.settings
+    retired = retired_keys(settings.public_key_path.parent / "retired") if settings else []
     return [current.describe(), *(k for k in retired if k["key_id"] != current.key_id)]
 
 
