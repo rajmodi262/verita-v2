@@ -11,7 +11,11 @@ import { ANALYST, json, mockApi, renderAt } from "../../test/utils";
 const MLRO = { id: 2, username: "marcus", role: "mlro" } as const;
 const fixture = (name: string) =>
   readFileSync(join(__dirname, "../../test/fixtures", name), "utf-8");
-const PUB = (JSON.parse(fixture("case-export.json")) as { public_key_pem: string }).public_key_pem;
+const FIXTURE = JSON.parse(fixture("case-export.json")) as {
+  public_key_pem: string;
+  signature: { key_id: string };
+};
+const PUB = FIXTURE.public_key_pem;
 
 function api(routes: Record<string, Handler>, user: object = ANALYST) {
   return mockApi({
@@ -21,7 +25,7 @@ function api(routes: Record<string, Handler>, user: object = ANALYST) {
       json({
         keys: [
           {
-            key_id: "k".repeat(16),
+            key_id: FIXTURE.signature.key_id,
             algorithm: "Ed25519",
             public_key_pem: PUB,
             created_at: "2022",
@@ -205,7 +209,7 @@ it("verifies a dropped file in the browser and names the tampered leaf", async (
   });
   renderAt("/cases/1");
   const input = await screen.findByLabelText(/Drop a case-file JSON here/);
-  await screen.findByText(/published key \(loaded\)/);
+  await screen.findByText(/1 published key, never a key the file carries/);
   await user.upload(
     input,
     new File([fixture("case-export.json")], "case-42.json", { type: "application/json" }),

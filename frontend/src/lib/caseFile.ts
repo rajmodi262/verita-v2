@@ -113,12 +113,24 @@ export async function verifySignature(
   }
 }
 
-/** Recompute leaves and root, check the signature, and name every leaf that changed. */
-export async function verifyCaseFile(file: CaseExport, publicKeyPem?: string): Promise<FileCheck> {
+export interface PublishedKey {
+  key_id: string;
+  public_key_pem: string;
+}
+
+/** Recompute leaves and root, check the signature, and name every leaf that changed.
+ *
+ * The signature is checked only against the published key its `key_id` names (current or
+ * retired), never against the key the file carries: anyone can re-sign an edited file with
+ * their own key and embed that. */
+export async function verifyCaseFile(
+  file: CaseExport,
+  published: readonly PublishedKey[],
+): Promise<FileCheck> {
   const { root: recomputed, leaves } = await merkleRoot(file.items);
   const names = new Set([...Object.keys(file.leaves), ...Object.keys(leaves)]);
   const changedLeaves = [...names].filter((n) => file.leaves[n] !== leaves[n]).sort();
-  const pem = publicKeyPem ?? file.public_key_pem ?? "";
+  const pem = published.find((k) => k.key_id === file.signature.key_id)?.public_key_pem ?? "";
   const signatureValid = pem
     ? await verifySignature(pem, file.case_id, file.merkle_root, file.signature.value)
     : false;

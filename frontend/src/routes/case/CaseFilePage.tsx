@@ -183,7 +183,7 @@ function SignedPanel({ detail }: { detail: CaseDetail }) {
         </a>
       </div>
       <h3 className={styles.subTitle}>Verify a file</h3>
-      <VerifyDropzone publicKeyPem={keys.data?.keys[0]?.public_key_pem} />
+      <VerifyDropzone publicKeys={keys.data?.keys ?? []} />
       <p className={styles.note}>
         Offline: <code>verita-verify case-{detail.id}.json --pubkey keys/verita-pub.pem</code>
       </p>

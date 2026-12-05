@@ -163,6 +163,11 @@ def test_offline_draft_verifies_and_full_signing_path(env):
     )
     assert ok.exit_code == 0, ok.output
     assert "VALID" in ok.output
+    # without the published key it refuses, unless told to check integrity only
+    nokey = runner.invoke(verify_cli, [str(keys / "case.json")])
+    assert nokey.exit_code == 2 and "--pubkey" in nokey.output
+    embedded = runner.invoke(verify_cli, [str(keys / "case.json"), "--trust-embedded-key"])
+    assert embedded.exit_code == 0 and "origin unchecked" in embedded.output
 
     tampered = priya.get(f"/cases/{case_id}/export-tampered.json")
     (keys / "bad.json").write_bytes(tampered.content)

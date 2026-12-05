@@ -43,9 +43,12 @@ read its log for the file that did not match.
 
 * **Create** (dev): the API creates `keys/verita-signing.pem` on first use; the public half is
   written next to it and published at `GET /api/v1/keys`.
-* **Rotate:** generate a new key, mount it as the `signing_key` secret, restart `api` and
-  `worker`. Old case files keep verifying with the old public key (their `key_id` names it);
-  keep every retired public key in `keys/` and list it in the release notes.
+* **Rotate:** first copy the current public key to `keys/retired/<key_id>.pem`, then generate
+  a new key, mount it as the `signing_key` secret, and restart `api` and `worker`. Old case
+  files keep verifying: `GET /api/v1/keys` lists the current key first, then every key in
+  `keys/retired/`, and the server and in-browser checks pick the key the file's `key_id`
+  names. Neither ever trusts a key the file carries itself; offline, use
+  `verita-verify <file> --pubkey <published key>`. List retired keys in the release notes.
 * **Compromise:** rotate immediately, publish the compromised key ID as revoked, and re-sign
   nothing automatically — re-approval is a human decision recorded in the ledger.
 

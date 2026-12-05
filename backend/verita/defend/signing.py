@@ -65,13 +65,7 @@ class Signer:
         return base64.b64encode(self.private.sign(message(case_id, root))).decode()
 
     def describe(self) -> dict[str, str]:
-        return {
-            "key_id": self.key_id,
-            "algorithm": "Ed25519",
-            "public_key_pem": public_pem(self.public),
-            "created_at": self.created_at,
-            "message_format": f"{FORMAT}:<case_id>:<merkle_root_hex>",
-        }
+        return describe_public(self.public, self.created_at)
 
     @classmethod
     def load_or_create(cls, path: Path, public_out: Path | None = None) -> Signer:
@@ -99,6 +93,30 @@ class Signer:
             public_out.parent.mkdir(parents=True, exist_ok=True)
             public_out.write_text(public_pem(signer.public), encoding="utf-8")
         return signer
+
+
+def describe_public(public: Ed25519PublicKey, created_at: str) -> dict[str, str]:
+    return {
+        "key_id": key_id(public),
+        "algorithm": "Ed25519",
+        "public_key_pem": public_pem(public),
+        "created_at": created_at,
+        "message_format": f"{FORMAT}:<case_id>:<merkle_root_hex>",
+    }
+
+
+def retired_keys(directory: Path) -> list[dict[str, str]]:
+    """Public keys retired by rotation (one PEM each), so case files they signed still verify.
+
+    A file that is not an Ed25519 public key is an operator error worth failing loudly on.
+    """
+    if not directory.is_dir():
+        return []
+    out = []
+    for path in sorted(directory.glob("*.pem")):
+        when = datetime.fromtimestamp(path.stat().st_mtime, UTC).replace(microsecond=0)
+        out.append(describe_public(load_public_pem(path.read_bytes()), when.isoformat()))
+    return out
 
 
 def verify_signature(public: Ed25519PublicKey, case_id: int, root: str, signature: str) -> bool:

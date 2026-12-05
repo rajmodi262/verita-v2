@@ -141,7 +141,9 @@ def close(
 )
 def verify_signature(case_id: CaseId, db: DbDep) -> dict[str, Any]:
     """Server-side check of the signed export and the ledger (the CLI does the same offline)."""
-    result = svc.verify_export(svc.export_document(db, case_id))
+    export = svc.export_document(db, case_id)
+    # Check against the published key the signature names, not a key carried in the file.
+    result = svc.verify_export(export, svc.trusted_pem(str(export["signature"]["key_id"])))
     return {**result, "ledger": ledger.verify_chain(ledger.events(db, case_id))}
 
 
@@ -202,4 +204,4 @@ def job(job_id: JobId, db: DbDep) -> dict[str, Any]:
 @router.get("/keys", response_model=cs.Keys)
 def keys() -> dict[str, Any]:
     """Public signing keys — no login needed: anyone holding an export can verify it."""
-    return {"keys": [svc.signer().describe()]}
+    return {"keys": svc.public_keys()}
