@@ -68,7 +68,7 @@ private window) so the analyst and the MLRO can be signed in side by side.
 
    ```bash
    curl -s http://localhost:8080/api/v1/keys | jq -r '.keys[0].public_key_pem' > verita-pub.pem
-   cd backend && uv run verita-verify ~/Downloads/case-<id>.json --public-key ../verita-pub.pem
+   cd backend && uv run verita-verify ~/Downloads/case-<id>.json --pubkey ../verita-pub.pem
    ```
 
 ## 6:15 — Evidence Room
