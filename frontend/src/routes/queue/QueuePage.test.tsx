@@ -92,6 +92,9 @@ it("moves with J/K, opens with Enter, and dismisses with D", async () => {
   await user.keyboard("j");
   await user.keyboard("d");
   const dialog = await screen.findByRole("dialog", { name: "Dismiss alert" });
+  // The D that opened the dialog must not pre-select a reason.
+  expect(within(dialog).getByLabelText("Reason")).toHaveValue("");
+  expect(within(dialog).getByRole("button", { name: "Dismiss alert" })).toBeDisabled();
   await user.selectOptions(within(dialog).getByLabelText("Reason"), "known_counterparty");
   await user.type(within(dialog).getByLabelText("Note (optional)"), "payroll");
   await user.click(within(dialog).getByRole("button", { name: "Dismiss alert" }));

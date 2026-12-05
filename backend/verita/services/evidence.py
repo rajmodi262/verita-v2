@@ -225,7 +225,7 @@ class EvidenceStore:
         if rows:
             f = rows[0]
             if f["cycle_found"]:
-                signals.append(f"closes a {int(f['cycle_edges'])}-transfer loop")
+                signals.append(f"payment closes a {int(f['cycle_edges'])}-transfer loop")
             if f["s_payees_24h"] >= 5:  # noqa: PLR2004
                 signals.append(f"sender fanned out to {int(f['s_payees_24h'])} payees in 24 h")
             if f["r_payers_24h"] >= 5:  # noqa: PLR2004

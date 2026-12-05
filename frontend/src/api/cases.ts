@@ -260,10 +260,14 @@ export function useJob(jobId: number | null, caseId: number) {
 function useCaseAction<TBody>(id: number, method: "POST" | "PUT", path: string) {
   const client = useQueryClient();
   return useMutation({
+    // A case refetch already in flight (e.g. from a finished draft job) could land after this
+    // action and overwrite its result with stale state, so cancel it first and refetch after.
+    onMutate: () => client.cancelQueries({ queryKey: caseKey(id) }),
     mutationFn: (body: TBody) =>
       request(`/cases/${String(id)}${path}`, { method, body, schema: caseDetail }),
     onSuccess: (detail) => {
       client.setQueryData(caseKey(id), detail);
+      void client.invalidateQueries({ queryKey: caseKey(id) });
       void client.invalidateQueries({ queryKey: ["cases", "list"] });
     },
   });

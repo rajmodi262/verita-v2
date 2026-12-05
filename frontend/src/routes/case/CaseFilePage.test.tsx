@@ -136,10 +136,15 @@ it("approves, signs and shows the seal with exports", async () => {
       close: false,
     },
   });
+  let current = submitted;
   const { calls } = api(
     {
-      "GET /cases/1": () => json(submitted),
-      "POST /cases/1/approve": () => json(signed),
+      // Like the server: once approved, the case reads back as signed.
+      "GET /cases/1": () => json(current),
+      "POST /cases/1/approve": () => {
+        current = signed;
+        return json(signed);
+      },
       "GET /cases/1/verify-signature": () =>
         json({
           valid: true,
@@ -219,15 +224,26 @@ it("verifies a dropped file in the browser and names the tampered leaf", async (
 
 it("injects a demo fault by editing one amount", async () => {
   const user = userEvent.setup();
+  let faulty = false;
   const { calls } = api({
-    "GET /cases/1": () => json(caseDetail()),
-    "PUT /cases/1/narrative": () => json(caseDetail({}, true)),
+    "GET /cases/1": () => json(caseDetail({}, faulty)),
+    "PUT /cases/1/narrative": () => {
+      faulty = true;
+      return json(caseDetail({}, true));
+    },
   });
   renderAt("/cases/1");
+  const header = (await screen.findByRole("heading", { level: 1 })).closest("header")!;
+  expect(within(header).getByText("Verified")).toBeInTheDocument();
   await user.click(await screen.findByRole("button", { name: "Inject a fault (demo)" }));
   expect(
     await screen.findByText(/Injected a fault: 9,800.00 → 10,094.00 in sentence 2/),
   ).toBeInTheDocument();
+  // The header must follow the failed verification without a reload.
+  await waitFor(() => {
+    expect(within(header).queryByText("Verified")).not.toBeInTheDocument();
+  });
+  expect(within(header).getByText("Draft")).toBeInTheDocument();
   const put = calls.find((c) => c.key === "PUT /cases/1/narrative");
   const body = JSON.parse(put?.init.body as string) as { sentences: typeof SENTENCES };
   expect(body.sentences[1]?.text).toContain("10,094.00 US Dollar");
