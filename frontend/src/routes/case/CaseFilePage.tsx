@@ -380,6 +380,9 @@ export default function CaseFilePage() {
       ) : null}
       <div aria-live="polite" className={styles.status}>
         {running ? <p>Drafting… ({job.data?.progress ?? "queued"})</p> : null}
+        {approve.isPending ? (
+          <p>Signing… building the Merkle tree and the Ed25519 signature.</p>
+        ) : null}
         {job.data?.status === "failed" ? (
           <p className={styles.bad}>Drafting failed: {job.data.error}</p>
         ) : null}
