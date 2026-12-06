@@ -34,6 +34,9 @@ class Settings(BaseSettings):
 
     # Password for `verita users seed-demo` (environment or .env); unset → a random one.
     demo_password: SecretStr | None = None
+    # Hosted demo only: a "Try the demo" button signs in as the seeded `analyst` user with no
+    # password. Analyst rights only (no approve/sign); off everywhere else.
+    public_demo: bool = False
 
     # Where the pipeline artifacts live, and which dataset the API serves.
     data_root: Path = REPO_ROOT

@@ -74,3 +74,34 @@ def test_validation_errors_are_structured(client):
     assert r.status_code == 422 and r.headers["content-type"] == PROBLEM
     locs = {tuple(e["loc"]) for e in r.json()["errors"]}
     assert ("body", "password") in locs
+
+
+def test_demo_login_is_refused_when_the_flag_is_off(client, make_user):
+    make_user("analyst")
+    assert client.get("/api/v1/auth/demo").json() == {"enabled": False}
+    r = client.post("/api/v1/auth/demo")
+    assert r.status_code == 404 and r.headers["content-type"] == PROBLEM
+    assert client.get("/api/v1/me").status_code == 401
+
+
+def test_demo_login_signs_in_as_analyst_only(settings, client, make_user):
+    settings.public_demo = True
+    make_user("analyst")
+    make_user("mlro", role=Role.MLRO)
+    assert client.get("/api/v1/auth/demo").json() == {"enabled": True}
+    r = client.post("/api/v1/auth/demo", json={"username": "mlro"})  # body is ignored
+    assert r.status_code == 200 and r.json()["user"] == {
+        "id": r.json()["user"]["id"],
+        "username": "analyst",
+        "role": "analyst",
+    }
+    assert client.get("/api/v1/me").json()["role"] == "analyst"
+    csrf = r.json()["csrf_token"]
+    denied = client.post("/api/v1/cases/1/approve", headers={"X-CSRF-Token": csrf})
+    assert denied.status_code == 403
+
+
+def test_demo_login_refuses_an_analyst_name_with_more_rights(settings, client, make_user):
+    settings.public_demo = True
+    make_user("analyst", role=Role.MLRO)
+    assert client.post("/api/v1/auth/demo").status_code == 404

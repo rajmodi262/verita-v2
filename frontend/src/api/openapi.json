@@ -831,6 +831,19 @@
         "title": "DecisionIn",
         "type": "object"
       },
+      "DemoStatus": {
+        "properties": {
+          "enabled": {
+            "title": "Enabled",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "title": "DemoStatus",
+        "type": "object"
+      },
       "DispositionAction": {
         "enum": [
           "escalate",
@@ -3783,6 +3796,46 @@
         "summary": "Subgraph",
         "tags": [
           "alerts"
+        ]
+      }
+    },
+    "/api/v1/auth/demo": {
+      "get": {
+        "operationId": "demo_status_api_v1_auth_demo_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DemoStatus"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Demo Status",
+        "tags": [
+          "auth"
+        ]
+      },
+      "post": {
+        "operationId": "demo_login_api_v1_auth_demo_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Demo Login",
+        "tags": [
+          "auth"
         ]
       }
     },

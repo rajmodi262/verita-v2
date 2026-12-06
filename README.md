@@ -18,6 +18,8 @@ and signs every report so nobody — not even its author — can quietly change 
 ![goAML](https://img.shields.io/badge/goAML-5.0.1_schema--valid-2ea44f)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
+**[🌐 Live demo](https://verita-v2-web.onrender.com)** — one click on the sign-in page ("Try the demo as analyst") opens it with no password. Free hosting sleeps when idle, so the first load can take about a minute.
+
 **[▶ Watch the pitch](#-see-it-in-3-minutes)** · **[What's new](#-four-ideas-in-plain-words)** · **[Results](#-results)** · **[One payment, end to end](#-follow-one-payment)** · **[Run it](#-run-it)** · **[Defend it](docs/DEFEND_IT.md)**
 
 </div>

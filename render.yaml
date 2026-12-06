@@ -18,6 +18,9 @@ services:
       # GEMINI_API_KEY / GROQ_API_KEY in the dashboard.
       - key: VERITA_LLM_PROVIDERS
         value: "[]"
+      # "Try the demo as analyst" on the sign-in page: no password, analyst rights only.
+      - key: VERITA_PUBLIC_DEMO
+        value: "true"
 
   - type: web
     name: verita-v2-web

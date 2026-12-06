@@ -64,6 +64,28 @@ export function useLogin() {
   });
 }
 
+/** Whether the hosted demo offers passwordless sign-in as the analyst. */
+export function useDemoStatus() {
+  return useQuery({
+    queryKey: ["auth", "demo"],
+    queryFn: ({ signal }) =>
+      request("/auth/demo", { schema: z.object({ enabled: z.boolean() }), signal }),
+    retry: false,
+    staleTime: Infinity,
+  });
+}
+
+export function useDemoLogin() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => request("/auth/demo", { method: "POST", schema: loginResponseSchema }),
+    onSuccess: (data) => {
+      setCsrfToken(data.csrf_token);
+      client.setQueryData(meQueryKey, data.user);
+    },
+  });
+}
+
 export function useLogout() {
   const client = useQueryClient();
   return useMutation({

@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 
-import { useLogin, useMe } from "../../api/auth";
+import { useDemoLogin, useDemoStatus, useLogin, useMe } from "../../api/auth";
 import { ApiError } from "../../api/client";
 import { Button, Field } from "../../components/ui";
 
@@ -22,6 +22,8 @@ export default function LoginPage() {
   const navigate = useNavigate();
   const me = useMe();
   const login = useLogin();
+  const demo = useDemoStatus();
+  const demoLogin = useDemoLogin();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const next = safeNext(params.get("next"));
@@ -36,7 +38,8 @@ export default function LoginPage() {
     );
   };
 
-  const error = login.error instanceof ApiError ? login.error : null;
+  const failed = login.error ?? demoLogin.error;
+  const error = failed instanceof ApiError ? failed : null;
   let message: string | undefined;
   if (error) {
     message = error.slug === "invalid-credentials" ? INVALID_CREDENTIALS_MESSAGE : error.message;
@@ -76,6 +79,27 @@ export default function LoginPage() {
         <Button type="submit" busy={login.isPending} disabled={!username || !password}>
           {login.isPending ? "Signing in…" : "Sign in"}
         </Button>
+        {demo.data?.enabled ? (
+          <>
+            <p className={styles.or}>or</p>
+            <Button
+              type="button"
+              variant="ghost"
+              busy={demoLogin.isPending}
+              onClick={() => {
+                demoLogin.mutate(undefined, {
+                  onSuccess: () => void navigate(next, { replace: true }),
+                });
+              }}
+            >
+              Try the demo as analyst
+            </Button>
+            <p className={styles.hint}>
+              No password needed. The demo analyst can review alerts and draft cases; approving and
+              signing stay with the MLRO.
+            </p>
+          </>
+        ) : null}
       </form>
     </main>
   );

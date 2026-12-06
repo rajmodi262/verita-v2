@@ -18,6 +18,8 @@ from verita.db.base import utcnow
 from verita.db.models import Role, User
 from verita.repositories.identity import AuditRepository, SessionRepository, UserRepository
 
+DEMO_USERNAME = "analyst"
+
 
 def invalid_credentials() -> AppError:
     return AppError(401, "invalid-credentials", "Invalid username or password")
@@ -96,13 +98,23 @@ class AuthService:
 
         user.failed_logins = 0
         user.locked_until = None
+        return self._start_session(user, ip, now, "auth.login")
+
+    def demo_login(self, ip: str | None, now: datetime | None = None) -> LoginResult:
+        """Passwordless sign-in as the demo analyst, only when the public demo is switched on."""
+        user = self._users.get_by_username(DEMO_USERNAME) if self._settings.public_demo else None
+        if user is None or user.role_enum is not Role.ANALYST:
+            raise AppError(404, "not-found", "The public demo is not enabled")
+        return self._start_session(user, ip, now or utcnow(), "auth.demo_login")
+
+    def _start_session(self, user: User, ip: str | None, now: datetime, event: str) -> LoginResult:
         session_token, csrf_token = new_token(), new_token()
         expires_at = now + timedelta(minutes=self._settings.session_ttl_minutes)
         self._sessions.add(
             token_digest(session_token), user.id, token_digest(csrf_token), expires_at
         )
         self._sessions.delete_expired(now)
-        self._audit.record("auth.login", actor_id=user.id, ip=ip)
+        self._audit.record(event, actor_id=user.id, ip=ip)
         return LoginResult(user, session_token, csrf_token, expires_at)
 
     def _register_failure(self, user: User, now: datetime) -> None:

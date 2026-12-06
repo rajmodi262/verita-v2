@@ -165,6 +165,39 @@ describe("login", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Too many requests");
   });
 
+  it("offers one-click demo sign-in only when the server enables it", async () => {
+    const user = userEvent.setup();
+    let signedIn = false;
+    const { calls } = mockApi({
+      "GET /me": () =>
+        signedIn ? json(ANALYST) : problem(401, "unauthenticated", "Authentication required"),
+      "GET /auth/demo": () => json({ enabled: true }),
+      "POST /auth/demo": () => {
+        signedIn = true;
+        return json({ user: ANALYST, csrf_token: "csrf-1", expires_at: "2026-10-20T00:00:00Z" });
+      },
+    });
+    const { router } = renderAt("/login");
+    await user.click(await screen.findByRole("button", { name: "Try the demo as analyst" }));
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe("/queue");
+    });
+    expect(calls.some((c) => c.key === "POST /auth/demo")).toBe(true);
+  });
+
+  it("hides the demo button when the demo is off", async () => {
+    const { calls } = mockApi({
+      "GET /me": () => problem(401, "unauthenticated", "Authentication required"),
+      "GET /auth/demo": () => json({ enabled: false }),
+    });
+    renderAt("/login");
+    await screen.findByRole("button", { name: "Sign in" });
+    await waitFor(() => {
+      expect(calls.some((c) => c.key === "GET /auth/demo")).toBe(true);
+    });
+    expect(screen.queryByRole("button", { name: /Try the demo/ })).not.toBeInTheDocument();
+  });
+
   it("sends an already signed-in user straight on", async () => {
     mockApi({ "GET /me": () => json(ANALYST) });
     const { router } = renderAt("/login");

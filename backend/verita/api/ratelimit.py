@@ -99,7 +99,7 @@ class RateLimitMiddleware:
         method = scope.get("method", "GET")
         ip = _client_ip(scope)
         wait = self.ip.check(ip, now)
-        if wait is None and method == "POST" and path.endswith("/auth/login"):
+        if wait is None and method == "POST" and path.endswith(("/auth/login", "/auth/demo")):
             wait = self.login.check(ip, now)
         if wait is None and method in ("POST", "PUT", "DELETE"):
             session = _session(scope)

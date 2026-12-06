@@ -37,3 +37,14 @@
   font-size: var(--fs-sm);
   color: var(--color-alert-text);
 }
+
+.or {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+}
+
+.hint {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-muted);
+}

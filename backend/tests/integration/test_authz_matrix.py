@@ -29,6 +29,8 @@ POLICY: dict[tuple[str, str], set[str] | str] = {
     ("GET", "/api/v1/health/live"): PUBLIC,
     ("GET", "/api/v1/health/ready"): PUBLIC,
     ("POST", "/api/v1/auth/login"): PUBLIC,
+    ("GET", "/api/v1/auth/demo"): PUBLIC,
+    ("POST", "/api/v1/auth/demo"): PUBLIC,
     ("GET", "/api/v1/keys"): PUBLIC,
     ("POST", "/api/v1/auth/logout"): ALL,
     ("GET", "/api/v1/me"): ALL,

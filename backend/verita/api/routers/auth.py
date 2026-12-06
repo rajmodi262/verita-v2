@@ -16,8 +16,9 @@ from verita.api.deps import (
     SettingsDep,
     client_ip,
 )
+from verita.core.config import Settings
 from verita.db.models import Role, User
-from verita.services.auth import AuthService
+from verita.services.auth import AuthService, LoginResult
 
 router = APIRouter(tags=["auth"])
 
@@ -43,11 +44,32 @@ class LoginResponse(BaseModel):
     expires_at: datetime
 
 
+class DemoStatus(BaseModel):
+    enabled: bool
+
+
 @router.post("/auth/login", response_model=LoginResponse)
 def login(
     body: LoginRequest, request: Request, response: Response, db: DbDep, settings: SettingsDep
 ) -> LoginResponse:
     result = AuthService(db, settings).login(body.username, body.password, client_ip(request))
+    return _start(response, result, settings)
+
+
+@router.get("/auth/demo", response_model=DemoStatus)
+def demo_status(settings: SettingsDep) -> DemoStatus:
+    return DemoStatus(enabled=settings.public_demo)
+
+
+@router.post("/auth/demo", response_model=LoginResponse)
+def demo_login(
+    request: Request, response: Response, db: DbDep, settings: SettingsDep
+) -> LoginResponse:
+    result = AuthService(db, settings).demo_login(client_ip(request))
+    return _start(response, result, settings)
+
+
+def _start(response: Response, result: LoginResult, settings: Settings) -> LoginResponse:
     max_age = settings.session_ttl_minutes * 60
     response.set_cookie(
         SESSION_COOKIE,
