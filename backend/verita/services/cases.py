@@ -47,7 +47,7 @@ from verita.defend import narrative as narr
 from verita.defend.canonical import canonicalize
 from verita.defend.evidence import AlertInput, build_case_evidence
 from verita.defend.merkle import MerkleTree, changed_leaves, leaf_hash
-from verita.defend.signing import Signer, load_public_pem, verify_signature
+from verita.defend.signing import Signer, load_public_pem, retired_keys, verify_signature
 from verita.defend.verifier import verify
 from verita.services import jobs, ledger
 from verita.services.alerts import champion, clear_counts, get_alert
@@ -83,6 +83,19 @@ def signer() -> Signer:
         s = RUNTIME.settings
         RUNTIME.signer = Signer.load_or_create(s.signing_key_path, s.public_key_path)
     return RUNTIME.signer
+
+
+def public_keys() -> list[dict[str, str]]:
+    """The current signing key first, then keys retired by rotation (``<keys>/retired/*.pem``)."""
+    current = signer()
+    settings = RUNTIME.settings
+    retired = retired_keys(settings.public_key_path.parent / "retired") if settings else []
+    return [current.describe(), *(k for k in retired if k["key_id"] != current.key_id)]
+
+
+def trusted_pem(key_id: str) -> str | None:
+    """The published public key with this ID, or None: never the key a file carries itself."""
+    return next((k["public_key_pem"] for k in public_keys() if k["key_id"] == key_id), None)
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -411,10 +424,10 @@ def approval_blockers(db: Session, case: Case, user: User) -> list[str]:
     reasons = []
     if user.role != Role.MLRO:
         reasons.append("Only the MLRO approves case files.")
-    if user.id == case.created_by:
-        reasons.append("Maker-checker: you created this case, so someone else must approve it.")
-    if user.id == _submitter(db, case.id):
-        reasons.append("Maker-checker: you submitted this case, so someone else must approve it.")
+    created, submitted = user.id == case.created_by, user.id == _submitter(db, case.id)
+    if created or submitted:
+        did = " and ".join(w for w, ok in (("created", created), ("submitted", submitted)) if ok)
+        reasons.append(f"Maker-checker: you {did} this case, so someone else must approve it.")
     if case.state != CaseState.SUBMITTED:
         reasons.append(f"The case is {case.state}; only submitted cases can be approved.")
     return reasons
@@ -491,7 +504,6 @@ def export_document(db: Session, case_id: int) -> dict[str, Any]:
     if sig is None:
         raise AppError(409, "not-signed", "Only signed cases can be exported")
     tree = MerkleTree.build(sig.document)
-    key = signer()
     return {
         "format": EXPORT_FORMAT,
         "case_id": case.id,
@@ -506,7 +518,7 @@ def export_document(db: Session, case_id: int) -> dict[str, Any]:
             "message": f"verita-case-v1:{case.id}:{sig.merkle_root}",
             "signed_at": sig.signed_at.isoformat(),
         },
-        "public_key_pem": key.describe()["public_key_pem"] if key.key_id == sig.key_id else None,
+        "public_key_pem": trusted_pem(sig.key_id),
         "how_to_verify": (
             "Recompute each leaf as SHA-256(0x00 || JCS({name, value})) over `items`, build the "
             "RFC 6962 tree, compare with `merkle_root`, then check the Ed25519 signature over "
@@ -534,12 +546,13 @@ def goaml_report(db: Session, case_id: int) -> str:
     return str(leaf["xml"])
 
 
-def verify_export(export: dict[str, Any], public_pem: str | None = None) -> dict[str, Any]:
-    """Recompute leaves and root and check the signature; name any leaf that changed."""
+def verify_export(export: dict[str, Any], public_pem: str | None) -> dict[str, Any]:
+    """Recompute leaves and root and check the signature against ``public_pem`` (a published
+    key; without one the signature does not verify); name any leaf that changed."""
     items = export.get("items", {})
     tree = MerkleTree.build(items)
     changed = changed_leaves(export.get("leaves", {}), items)
-    pem = public_pem or export.get("public_key_pem")
+    pem = public_pem
     signature_ok = False
     if pem:
         sig = export.get("signature", {})

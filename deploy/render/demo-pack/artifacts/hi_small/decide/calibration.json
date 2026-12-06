@@ -1,0 +1,235 @@
+{
+  "fitted_on": {
+    "split": "calib",
+    "alerts": 235745,
+    "positives": 832
+  },
+  "evaluated_on": {
+    "split": "test",
+    "alerts": 565705,
+    "positives": 2723
+  },
+  "before": {
+    "ece": 0.011639,
+    "brier": 0.00514983,
+    "reliability": [
+      {
+        "mean_predicted": 1.9e-05,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 3.2e-05,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 4.6e-05,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 6.4e-05,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 9.2e-05,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000141,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000247,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000435,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000679,
+        "observed_rate": 5.3e-05,
+        "low": 1.5e-05,
+        "high": 0.000193,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.001071,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.001709,
+        "observed_rate": 0.000371,
+        "low": 0.000221,
+        "high": 0.000623,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.004271,
+        "observed_rate": 0.001671,
+        "low": 0.001306,
+        "high": 0.002137,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.010254,
+        "observed_rate": 0.003049,
+        "low": 0.002541,
+        "high": 0.003659,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.031077,
+        "observed_rate": 0.006496,
+        "low": 0.005734,
+        "high": 0.007359,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.196655,
+        "observed_rate": 0.060483,
+        "low": 0.058122,
+        "high": 0.062934,
+        "n": 37713
+      }
+    ]
+  },
+  "after": {
+    "ece": 0.002033,
+    "brier": 0.00335793,
+    "reliability": [
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.0,
+        "observed_rate": 0.0,
+        "low": 0.0,
+        "high": 0.000102,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 7e-05,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000341,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000474,
+        "observed_rate": 2.7e-05,
+        "low": 5e-06,
+        "high": 0.00015,
+        "n": 37714
+      },
+      {
+        "mean_predicted": 0.000959,
+        "observed_rate": 0.000345,
+        "low": 0.000201,
+        "high": 0.00059,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.00209,
+        "observed_rate": 0.002042,
+        "low": 0.001634,
+        "high": 0.002551,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.003349,
+        "observed_rate": 0.002466,
+        "low": 0.002014,
+        "high": 0.00302,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.012813,
+        "observed_rate": 0.006735,
+        "low": 0.005958,
+        "high": 0.007612,
+        "n": 37713
+      },
+      {
+        "mean_predicted": 0.082503,
+        "observed_rate": 0.060483,
+        "low": 0.058122,
+        "high": 0.062934,
+        "n": 37713
+      }
+    ]
+  },
+  "note": "Raw scores come from a model trained on subsampled negatives, so they are not probabilities; isotonic regression on the calibration split maps them to probabilities. Equal-mass bins."
+}

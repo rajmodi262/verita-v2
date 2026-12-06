@@ -192,20 +192,26 @@
   font-size: var(--fs-sm);
 }
 
+/* Key beside value where there is room; in a narrow column the value drops below its key. */
 .kv {
-  display: grid;
-  grid-template-columns: minmax(0, 9em) 1fr;
-  gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  margin-block-end: var(--space-2);
   font-size: var(--fs-sm);
 }
 
 .kv dt {
+  flex: 0 0 9em;
   font-family: var(--font-mono);
   color: var(--color-ink-muted);
   overflow-wrap: anywhere;
 }
 
 .kv dd {
+  flex: 1 1 12em;
+  min-width: 0;
+  margin: 0;
   font-family: var(--font-mono);
   overflow-wrap: anywhere;
 }

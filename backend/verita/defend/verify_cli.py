@@ -27,14 +27,28 @@ def main(
     file: Annotated[Path, typer.Argument(help="Signed case-file JSON export")],
     pubkey: Annotated[
         Path | None,
-        typer.Option(help="Ed25519 public key PEM (default: the key embedded in the file)"),
+        typer.Option(help="Ed25519 public key PEM, obtained from Verita (GET /api/v1/keys)"),
     ] = None,
+    trust_embedded_key: Annotated[
+        bool,
+        typer.Option(
+            help="Use the key inside the file. Proves the file is intact, NOT who signed it: "
+            "anyone can re-sign an edited file with their own key and embed that key."
+        ),
+    ] = False,
 ) -> None:
     try:
         export = json.loads(file.read_text(encoding="utf-8"))
+        if pubkey is None and not trust_embedded_key:
+            typer.echo(
+                "No public key: pass --pubkey <published key> (or --trust-embedded-key to check "
+                "integrity only, without checking who signed it)",
+                err=True,
+            )
+            raise typer.Exit(2)
         pem = pubkey.read_text(encoding="utf-8") if pubkey else export.get("public_key_pem")
         if not pem:
-            typer.echo("No public key: pass --pubkey", err=True)
+            typer.echo("The file embeds no public key: pass --pubkey", err=True)
             raise typer.Exit(2)
         public = load_public_pem(pem)
     except (OSError, ValueError) as exc:
@@ -59,7 +73,10 @@ def main(
     for name in changed:
         typer.echo(f"changed     {name}")
     valid = signature_ok and root_ok and not changed
-    typer.echo("VALID" if valid else "INVALID - this file is not the case file that was signed")
+    if valid and pubkey is None:
+        typer.echo("VALID (integrity only: signed by the key in the file, origin unchecked)")
+    else:
+        typer.echo("VALID" if valid else "INVALID - this file is not the case file that was signed")
     raise typer.Exit(0 if valid else 1)
 
 

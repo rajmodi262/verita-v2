@@ -4,11 +4,16 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { canonicalize, merkleRoot, parseCaseFile, verifyCaseFile } from "./caseFile";
+import type { CaseExport } from "./caseFile";
 
 // Files signed by the Python backend (backend/scripts/make_case_export_fixture.py): the browser must
 // reach the same verdicts, root and leaves.
 const dir = join(__dirname, "../test/fixtures");
 const text = (name: string) => readFileSync(join(dir, name), "utf-8");
+/** The key Verita publishes for a file (the fixture embeds the genuine one). */
+const published = (f: CaseExport) => [
+  { key_id: f.signature.key_id, public_key_pem: f.public_key_pem ?? "" },
+];
 
 describe("canonicalize (RFC 8785)", () => {
   it("matches the RFC's §3.2.2 example", () => {
@@ -38,7 +43,7 @@ describe("verifyCaseFile", () => {
     const { root, leaves } = await merkleRoot(file.items);
     expect(root).toBe(file.merkle_root);
     expect(leaves).toEqual(file.leaves);
-    const check = await verifyCaseFile(file);
+    const check = await verifyCaseFile(file, published(file));
     expect(check).toMatchObject({
       valid: true,
       signatureValid: true,
@@ -48,7 +53,8 @@ describe("verifyCaseFile", () => {
   });
 
   it("names the changed leaf in the tampered copy", async () => {
-    const check = await verifyCaseFile(parseCaseFile(text("case-export-tampered.json")));
+    const tampered = parseCaseFile(text("case-export-tampered.json"));
+    const check = await verifyCaseFile(tampered, published(tampered));
     expect(check.valid).toBe(false);
     expect(check.changedLeaves).toEqual(["EV-TXN-102"]);
     expect(check.rootMatches).toBe(false);
@@ -59,11 +65,14 @@ describe("verifyCaseFile", () => {
     const file = parseCaseFile(text("case-export.json"));
     const other = parseCaseFile(text("case-export.json"));
     const forged = { ...other, merkle_root: "00".repeat(32) };
-    expect((await verifyCaseFile(forged)).signatureValid).toBe(false);
+    expect((await verifyCaseFile(forged, published(file))).signatureValid).toBe(false);
     const garbage = "-----BEGIN PUBLIC KEY-----\nAAAA\n-----END PUBLIC KEY-----";
-    expect((await verifyCaseFile(file, garbage)).valid).toBe(false);
-    const noKey = { ...file, public_key_pem: null };
-    expect((await verifyCaseFile(noKey)).signatureValid).toBe(false);
+    const wrong = [{ key_id: file.signature.key_id, public_key_pem: garbage }];
+    expect((await verifyCaseFile(file, wrong)).valid).toBe(false);
+    // The key inside the file is never trusted: an unpublished key ID does not verify.
+    expect((await verifyCaseFile(file, [])).signatureValid).toBe(false);
+    const otherId = [{ key_id: "0".repeat(16), public_key_pem: file.public_key_pem ?? "" }];
+    expect((await verifyCaseFile(file, otherId)).signatureValid).toBe(false);
   });
 
   it("explains files that are not case files", () => {

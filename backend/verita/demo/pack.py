@@ -23,6 +23,7 @@ import hashlib
 import json
 import shutil
 import threading
+import zlib
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
@@ -241,30 +242,33 @@ class PackEvidenceStore:
 
     def __init__(self, pack: Path) -> None:
         self.pack = pack
-        self._index: dict[int, dict[str, Any]] | None = None
+        # Each subgraph is kept zlib-compressed and parsed on request: parsed, the whole file
+        # costs ~130 MB of Python objects, too much for a 512 MB host.
+        self._index: dict[int, bytes] | None = None
         self._lock = threading.Lock()
 
-    def _load(self) -> dict[int, dict[str, Any]]:
+    def _load(self) -> dict[int, bytes]:
         with self._lock:
             return self._load_locked()
 
-    def _load_locked(self) -> dict[int, dict[str, Any]]:
+    def _load_locked(self) -> dict[int, bytes]:
         if self._index is None:
             index = {}
             with gzip.open(self.pack / "subgraphs.jsonl.gz", "rt", encoding="utf-8") as f:
                 for line in f:
                     row = json.loads(line)
-                    index[int(row["alert_id"])] = row["subgraph"]
+                    blob = json.dumps(row["subgraph"], separators=(",", ":")).encode()
+                    index[int(row["alert_id"])] = zlib.compress(blob)
             self._index = index
         return self._index
 
     def subgraph(self, alert: AlertRef) -> dict[str, Any]:
-        graph = self._load().get(alert.id)
-        if graph is None:
+        blob = self._load().get(alert.id)
+        if blob is None:
             raise AppError(
                 404,
                 "evidence-not-in-pack",
                 "Evidence for this alert is not in the demo pack",
                 detail="The demo ships evidence for the riskiest alerts of each day only.",
             )
-        return graph
+        return cast("dict[str, Any]", json.loads(zlib.decompress(blob)))

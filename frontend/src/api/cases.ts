@@ -179,10 +179,15 @@ export type PublicKey = z.infer<typeof keys>["keys"][number];
 
 const caseKey = (id: number) => ["cases", "detail", id] as const;
 
-export function exportUrl(id: number, kind: "json" | "pdf" | "tampered"): string {
-  const file =
-    kind === "pdf" ? "export.pdf" : kind === "json" ? "export.json" : "export-tampered.json";
-  return `${API_PREFIX}/cases/${String(id)}/${file}`;
+const EXPORT_FILES = {
+  json: "export.json",
+  pdf: "export.pdf",
+  goaml: "export.goaml.xml",
+  tampered: "export-tampered.json",
+} as const;
+
+export function exportUrl(id: number, kind: keyof typeof EXPORT_FILES): string {
+  return `${API_PREFIX}/cases/${String(id)}/${EXPORT_FILES[kind]}`;
 }
 
 export function useCaseMeta() {
@@ -260,10 +265,14 @@ export function useJob(jobId: number | null, caseId: number) {
 function useCaseAction<TBody>(id: number, method: "POST" | "PUT", path: string) {
   const client = useQueryClient();
   return useMutation({
+    // A case refetch already in flight (e.g. from a finished draft job) could land after this
+    // action and overwrite its result with stale state, so cancel it first and refetch after.
+    onMutate: () => client.cancelQueries({ queryKey: caseKey(id) }),
     mutationFn: (body: TBody) =>
       request(`/cases/${String(id)}${path}`, { method, body, schema: caseDetail }),
     onSuccess: (detail) => {
       client.setQueryData(caseKey(id), detail);
+      void client.invalidateQueries({ queryKey: caseKey(id) });
       void client.invalidateQueries({ queryKey: ["cases", "list"] });
     },
   });

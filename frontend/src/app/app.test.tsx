@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { safeNext } from "../routes/login/LoginPage";
 import { ANALYST, json, mockApi, problem, renderAt } from "../test/utils";
 
+import { pageTitle } from "./layout/AppShell";
 import { makeQueryClient } from "./providers";
 
 describe("routing and the auth gate", () => {
@@ -58,6 +59,20 @@ describe("routing and the auth gate", () => {
     );
   });
 
+  it("sends the user to sign in when the session expires mid-visit", async () => {
+    mockApi({
+      "GET /me": () => json(ANALYST),
+      "GET /alerts/meta": () => problem(401, "unauthenticated", "Authentication required"),
+      "GET /alerts?limit=100&status=open": () =>
+        problem(401, "unauthenticated", "Authentication required"),
+    });
+    const { router } = renderAt("/queue");
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe("/login");
+    });
+    expect(router.state.location.search).toBe(`?next=${encodeURIComponent("/queue")}`);
+  });
+
   it("renders the workspace shell for a signed-in user", async () => {
     mockApi({
       "GET /me": () => json(ANALYST),
@@ -69,9 +84,17 @@ describe("routing and the auth gate", () => {
       "aria-current",
       "page",
     );
+    expect(document.title).toBe("Evidence room · Verita");
     expect(screen.getByText("priya")).toBeInTheDocument();
     expect(screen.getByText("Analyst")).toBeInTheDocument();
     expect(await screen.findByText("No evaluation report yet")).toBeInTheDocument();
+  });
+
+  it("titles each page in the browser tab", () => {
+    expect(pageTitle("/alerts/42")).toBe("Alert 42 · Verita");
+    expect(pageTitle("/cases/7")).toBe("Case C-7 · Verita");
+    expect(pageTitle("/capacity")).toBe("Capacity planner · Verita");
+    expect(pageTitle("/nowhere")).toBe("Verita");
   });
 
   it("shows an error with the request ID when the session check fails", async () => {

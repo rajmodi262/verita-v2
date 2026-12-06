@@ -52,7 +52,7 @@ test("alert to signed, verifiable case file", async ({ page }) => {
   const badPath = await (await bad).path();
 
   const input = page.getByLabel(/Drop a case-file JSON here/);
-  await expect(page.getByText(/published key \(loaded\)/)).toBeVisible();
+  await expect(page.getByText(/published keys?, never a key the file carries/)).toBeVisible();
   await input.setInputFiles({
     name: "case.json",
     mimeType: "application/json",
@@ -80,5 +80,5 @@ test("the maker cannot approve their own case", async ({ page }) => {
   });
   await page.getByRole("button", { name: "Submit for approval" }).click();
   await expect(page.getByRole("button", { name: "Approve and sign" })).toBeDisabled();
-  await expect(page.getByText(/Maker-checker: you created this case/)).toBeVisible();
+  await expect(page.getByText(/Maker-checker: you created and submitted this case/)).toBeVisible();
 });

@@ -186,3 +186,41 @@ def test_wrong_key_type_is_rejected(tmp_path):
                 serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo
             )
         )
+
+
+def test_rotated_keys_keep_verifying_old_case_files(tmp_path, monkeypatch):
+    """After rotation the old public key, kept in ``keys/retired/``, still checks what it signed;
+    a key the published set does not hold is never trusted."""
+    from types import SimpleNamespace
+
+    from verita.services import cases
+
+    keys = tmp_path / "keys"
+    old = Signer.load_or_create(tmp_path / "old.pem", keys / "verita-pub.pem")
+    root = MerkleTree.build({"a": 1}).root
+    sig = old.sign(3, root)
+    (keys / "retired").mkdir()
+    (keys / "retired" / f"{old.key_id}.pem").write_text((keys / "verita-pub.pem").read_text())
+
+    settings = SimpleNamespace(
+        signing_key_path=tmp_path / "new.pem", public_key_path=keys / "verita-pub.pem"
+    )
+    monkeypatch.setattr(cases.RUNTIME, "settings", settings)
+    monkeypatch.setattr(cases.RUNTIME, "signer", None)
+    published = [k["key_id"] for k in cases.public_keys()]
+    assert published == [cases.signer().key_id, old.key_id]  # current first, then retired
+    assert published[0] != old.key_id
+
+    trusted = cases.trusted_pem(old.key_id)
+    assert trusted is not None and verify_signature(load_public_pem(trusted), 3, root, sig)
+    assert cases.trusted_pem("0" * 16) is None
+    export = {
+        "items": {"a": 1},
+        "leaves": MerkleTree.build({"a": 1}).leaf_hex(),
+        "case_id": 3,
+        "merkle_root": root,
+        "signature": {"value": sig},
+        "public_key_pem": trusted,
+    }
+    assert cases.verify_export(export, trusted)["valid"]
+    assert not cases.verify_export(export, None)["valid"]  # the file's own key is not enough

@@ -103,6 +103,8 @@ export default function QueuePage() {
       ) {
         void navigate(`/alerts/${String(current.id)}`);
       } else if ((key === "e" || key === "d") && current?.status === "open") {
+        // Consume the key: otherwise it reaches the dialog's reason select and picks a reason.
+        event.preventDefault();
         setDialog({ id: current.id, action: key === "e" ? "escalate" : "dismiss" });
       } else if (key === "?") {
         setHelp(true);

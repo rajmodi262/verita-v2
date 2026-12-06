@@ -1,0 +1,283 @@
+{
+  "contract": {
+    "facts": {
+      "cross_currency": 72170,
+      "exact_duplicate_rows": 9,
+      "self_transfers": 591212,
+      "zero_amount": 0
+    },
+    "laundering": 5177,
+    "passed": true,
+    "rows": 5078345,
+    "source": "HI-Small_Trans.csv",
+    "ts_max": "2022-09-18T16:18:00",
+    "ts_min": "2022-09-01T00:00:00",
+    "violations": {
+      "bad_amount": 0,
+      "bad_bank": 0,
+      "bad_label": 0,
+      "bad_timestamp": 0,
+      "missing_account": 0,
+      "unknown_currency": 0,
+      "unknown_payment_format": 0
+    }
+  },
+  "daily_volume": {
+    "days": [
+      {
+        "day": "2022-09-01",
+        "laundering": 322,
+        "laundering_rate": 0.000289,
+        "rows": 1114921
+      },
+      {
+        "day": "2022-09-02",
+        "laundering": 408,
+        "laundering_rate": 0.000541,
+        "rows": 754449
+      },
+      {
+        "day": "2022-09-03",
+        "laundering": 391,
+        "laundering_rate": 0.001885,
+        "rows": 207382
+      },
+      {
+        "day": "2022-09-04",
+        "laundering": 407,
+        "laundering_rate": 0.001962,
+        "rows": 207430
+      },
+      {
+        "day": "2022-09-05",
+        "laundering": 471,
+        "laundering_rate": 0.000976,
+        "rows": 482650
+      },
+      {
+        "day": "2022-09-06",
+        "laundering": 531,
+        "laundering_rate": 0.001101,
+        "rows": 482089
+      },
+      {
+        "day": "2022-09-07",
+        "laundering": 497,
+        "laundering_rate": 0.00103,
+        "rows": 482751
+      },
+      {
+        "day": "2022-09-08",
+        "laundering": 539,
+        "laundering_rate": 0.001116,
+        "rows": 482773
+      },
+      {
+        "day": "2022-09-09",
+        "laundering": 514,
+        "laundering_rate": 0.000785,
+        "rows": 654467
+      },
+      {
+        "day": "2022-09-10",
+        "laundering": 442,
+        "laundering_rate": 0.002122,
+        "rows": 208325
+      },
+      {
+        "day": "2022-09-11",
+        "laundering": 232,
+        "laundering_rate": 0.585859,
+        "rows": 396
+      },
+      {
+        "day": "2022-09-12",
+        "laundering": 170,
+        "laundering_rate": 0.604982,
+        "rows": 281
+      },
+      {
+        "day": "2022-09-13",
+        "laundering": 106,
+        "laundering_rate": 0.576087,
+        "rows": 184
+      },
+      {
+        "day": "2022-09-14",
+        "laundering": 70,
+        "laundering_rate": 0.578512,
+        "rows": 121
+      },
+      {
+        "day": "2022-09-15",
+        "laundering": 28,
+        "laundering_rate": 0.608696,
+        "rows": 46
+      },
+      {
+        "day": "2022-09-16",
+        "laundering": 26,
+        "laundering_rate": 0.565217,
+        "rows": 46
+      },
+      {
+        "day": "2022-09-17",
+        "laundering": 15,
+        "laundering_rate": 0.652174,
+        "rows": 23
+      },
+      {
+        "day": "2022-09-18",
+        "laundering": 8,
+        "laundering_rate": 0.727273,
+        "rows": 11
+      }
+    ],
+    "median_rows_per_day": 207430,
+    "sparse_tail_days": [
+      "2022-09-11",
+      "2022-09-12",
+      "2022-09-13",
+      "2022-09-14",
+      "2022-09-15",
+      "2022-09-16",
+      "2022-09-17",
+      "2022-09-18"
+    ],
+    "tail_rule": "rows < 1% of the median day"
+  },
+  "dataset": "hi_small",
+  "files": [
+    {
+      "actual_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+      "expected_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+      "name": "HI-Small_Trans.csv",
+      "ok": true,
+      "path": "D:\\01_Projects\\Archive\\Verita\\verita-v2\\data\\raw\\ibm_aml\\HI-Small_Trans.csv",
+      "present": true
+    },
+    {
+      "actual_sha256": "2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b",
+      "expected_sha256": "2c546b5ce6009e73851f0139af053cf845f08bf92f3bc82fe1eb937dec2ef39b",
+      "name": "HI-Small_Patterns.txt",
+      "ok": true,
+      "path": "D:\\01_Projects\\Archive\\Verita\\verita-v2\\data\\raw\\ibm_aml\\HI-Small_Patterns.txt",
+      "present": true
+    }
+  ],
+  "graph": {
+    "account_days": 2480285,
+    "accounts": 515088,
+    "accounts_involved": 6357,
+    "edges": 5078345,
+    "positive_account_days": 8053,
+    "self_loops": 591212
+  },
+  "patterns": {
+    "attempts": 370,
+    "by_typology": {
+      "BIPARTITE": {
+        "attempts": 49,
+        "transactions": 263
+      },
+      "CYCLE": {
+        "attempts": 54,
+        "transactions": 287
+      },
+      "FAN-IN": {
+        "attempts": 40,
+        "transactions": 318
+      },
+      "FAN-OUT": {
+        "attempts": 48,
+        "transactions": 342
+      },
+      "GATHER-SCATTER": {
+        "attempts": 51,
+        "transactions": 716
+      },
+      "RANDOM": {
+        "attempts": 41,
+        "transactions": 191
+      },
+      "SCATTER-GATHER": {
+        "attempts": 44,
+        "transactions": 626
+      },
+      "STACK": {
+        "attempts": 43,
+        "transactions": 466
+      }
+    },
+    "coverage": 0.619857,
+    "label_mismatch": 0,
+    "laundering_attributed": 3209,
+    "laundering_total": 5177,
+    "laundering_unattributed": 1968,
+    "linked_rows": 3209,
+    "multi_match_rows": 0,
+    "pattern_rows": 3209,
+    "transactions_in_multiple_attempts": 0,
+    "unmatched_rows": 0
+  },
+  "schema_version": 1,
+  "splits": {
+    "fractions": {
+      "calib": 0.1,
+      "hpo": 0.1,
+      "test": 0.2,
+      "train": 0.6
+    },
+    "method": "count",
+    "schema_version": 1,
+    "seq_ranges": {
+      "calib": [
+        3554842,
+        4062675
+      ],
+      "hpo": [
+        3047007,
+        3554841
+      ],
+      "test": [
+        4062676,
+        5078344
+      ],
+      "train": [
+        0,
+        3047006
+      ]
+    },
+    "summary": {
+      "calib": {
+        "from": "2022-09-07T14:55:00",
+        "laundering": 524,
+        "laundering_rate": 0.001032,
+        "rows": 507834,
+        "to": "2022-09-08T16:12:00"
+      },
+      "hpo": {
+        "from": "2022-09-06T13:36:00",
+        "laundering": 558,
+        "laundering_rate": 0.001099,
+        "rows": 507835,
+        "to": "2022-09-07T14:55:00"
+      },
+      "test": {
+        "from": "2022-09-08T16:12:00",
+        "laundering": 1797,
+        "laundering_rate": 0.001769,
+        "rows": 1015669,
+        "to": "2022-09-18T16:18:00"
+      },
+      "train": {
+        "from": "2022-09-01T00:00:00",
+        "laundering": 2298,
+        "laundering_rate": 0.000754,
+        "rows": 3047007,
+        "to": "2022-09-06T13:36:00"
+      }
+    },
+    "total": 5078345
+  }
+}

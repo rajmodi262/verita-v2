@@ -74,7 +74,7 @@ jobs:
 
   e2e:
     name: Browser end-to-end + accessibility
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright has no browsers for ubuntu-latest (26.04) yet
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
@@ -113,6 +113,9 @@ jobs:
           VERITA_API_URL: http://localhost:8011
           LHCI_BASE_URL: http://localhost:4173
         run: |
+          # Stop the background servers on exit: a live `uv run` holds the uv cache lock and
+          # makes setup-uv's post-job cache prune time out.
+          trap 'pkill -f "uvicorn verita.api.app" || true; pkill -f "vite preview" || true' EXIT
           npm run build
           (cd ../backend && uv run --no-sync uvicorn verita.api.app:create_app --factory --port 8011 &)
           npx vite preview --port 4173 --strictPort &

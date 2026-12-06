@@ -1,0 +1,114 @@
+{
+  "0.01": {
+    "alpha": 0.01,
+    "pooled": 0.00146456,
+    "by_group": {
+      "GATHER-SCATTER": null,
+      "SCATTER-GATHER": 0.00608768,
+      "STACK": 0.00453329,
+      "UNATTRIBUTED": 0.00075061
+    },
+    "group_sizes": {
+      "BIPARTITE": 20,
+      "CYCLE": 21,
+      "FAN-IN": 42,
+      "FAN-OUT": 11,
+      "GATHER-SCATTER": 69,
+      "RANDOM": 4,
+      "SCATTER-GATHER": 123,
+      "STACK": 174,
+      "UNATTRIBUTED": 368
+    },
+    "fallback_groups": [
+      "BIPARTITE",
+      "CYCLE",
+      "FAN-IN",
+      "FAN-OUT",
+      "RANDOM"
+    ]
+  },
+  "0.05": {
+    "alpha": 0.05,
+    "pooled": 0.00391236,
+    "by_group": {
+      "GATHER-SCATTER": 0.03642157,
+      "SCATTER-GATHER": 0.03043409,
+      "STACK": 0.02394404,
+      "UNATTRIBUTED": 0.00239947
+    },
+    "group_sizes": {
+      "BIPARTITE": 20,
+      "CYCLE": 21,
+      "FAN-IN": 42,
+      "FAN-OUT": 11,
+      "GATHER-SCATTER": 69,
+      "RANDOM": 4,
+      "SCATTER-GATHER": 123,
+      "STACK": 174,
+      "UNATTRIBUTED": 368
+    },
+    "fallback_groups": [
+      "BIPARTITE",
+      "CYCLE",
+      "FAN-IN",
+      "FAN-OUT",
+      "RANDOM"
+    ]
+  },
+  "0.1": {
+    "alpha": 0.1,
+    "pooled": 0.00990927,
+    "by_group": {
+      "GATHER-SCATTER": 0.08747152,
+      "SCATTER-GATHER": 0.04000492,
+      "STACK": 0.07778449,
+      "UNATTRIBUTED": 0.00360162
+    },
+    "group_sizes": {
+      "BIPARTITE": 20,
+      "CYCLE": 21,
+      "FAN-IN": 42,
+      "FAN-OUT": 11,
+      "GATHER-SCATTER": 69,
+      "RANDOM": 4,
+      "SCATTER-GATHER": 123,
+      "STACK": 174,
+      "UNATTRIBUTED": 368
+    },
+    "fallback_groups": [
+      "BIPARTITE",
+      "CYCLE",
+      "FAN-IN",
+      "FAN-OUT",
+      "RANDOM"
+    ]
+  },
+  "0.2": {
+    "alpha": 0.2,
+    "pooled": 0.04066286,
+    "by_group": {
+      "GATHER-SCATTER": 0.35249058,
+      "SCATTER-GATHER": 0.1423389,
+      "STACK": 0.14571453,
+      "UNATTRIBUTED": 0.0084165
+    },
+    "group_sizes": {
+      "BIPARTITE": 20,
+      "CYCLE": 21,
+      "FAN-IN": 42,
+      "FAN-OUT": 11,
+      "GATHER-SCATTER": 69,
+      "RANDOM": 4,
+      "SCATTER-GATHER": 123,
+      "STACK": 174,
+      "UNATTRIBUTED": 368
+    },
+    "fallback_groups": [
+      "BIPARTITE",
+      "CYCLE",
+      "FAN-IN",
+      "FAN-OUT",
+      "RANDOM"
+    ]
+  }
+}

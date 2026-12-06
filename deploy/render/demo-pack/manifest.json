@@ -1,0 +1,34 @@
+{
+  "format": "verita-demo-pack/1",
+  "dataset": "hi_small",
+  "created_at": "2026-10-20T18:44:38+00:00",
+  "model": {
+    "name": "lgbm_champion",
+    "champion_sha256": "c9974d76c45e1a017241b99a37aa4241076dd70a39cad2648eb37b931798c321"
+  },
+  "counts": {
+    "alerts": 194854,
+    "reasons": 974270,
+    "subgraphs": 1095
+  },
+  "files": {
+    "alerts.parquet": "98f824071316c346c62c3750f33dbbc652ebfd725607c82fc647a24c408b4d73",
+    "artifacts/hi_small/data_validation.json": "b367ee349ccfa635b5d8d4e2ee1339b2fb549da763129f5fdc471c43f5537d2d",
+    "artifacts/hi_small/decide/calibration.json": "b4e9c52c035868a22c53da61b6654951e8b202741a74840df8660fce4d8f3a9e",
+    "artifacts/hi_small/decide/coverage.json": "28ca6d55ede57aa26714c13c713ac667bae13f871e9a2bcad84f3527583ff1b0",
+    "artifacts/hi_small/decide/drift.json": "4e41ad3e8742c5d2b0d050758d6bd3f8288e128fbcd1bc2edbca179358980a78",
+    "artifacts/hi_small/decide/forecast.json": "0540d2f673f4406dca6c78a389458e5305076c81866c4b4a2e3c0298728f5d64",
+    "artifacts/hi_small/decide/frontier.json": "525dca0547821a1542a44aae27e3e719865430dc68feb147b89d1667aa81e180",
+    "artifacts/hi_small/decide/isotonic.joblib": "85862ba0553d33a1ba89107732b89ba692823882a214e69454c75f8bea18c957",
+    "artifacts/hi_small/decide/operations.json": "c205c8c03a2f53d9480fd4e44a022cf1044d97a62874957b7aa6c4a3260627e5",
+    "artifacts/hi_small/decide/queue.json": "fcdb006ff5ea88bcdc5a91da6a6f47a0496dd66c3eef06d7abd37bb8e102b0af",
+    "artifacts/hi_small/decide/thresholds.json": "d526288ddd646a1b4eaa7c0a4e6f590033f0ed6a3ac75199671cf967b7aa5c31",
+    "artifacts/hi_small/detect/metrics.json": "4216ffae3ef8d51e591ea302ae4f974324ec26263115a653de08f4cdba5a8d7c",
+    "artifacts/hi_small/detect/registry.json": "a864dd14d769340169a79a7c338d9c346104c0e68bd179556c215fedcaa23ea8",
+    "artifacts/hi_small/splits.json": "7f648637bf5ae8dbc559785a0c07a86c6f39c2a9058db77547d5dfad0d18ed3a",
+    "model_version.json": "34f40755905cf2c3b3e52de538ef66a7d9991f32df7031715c75f3e598ca4310",
+    "reasons.parquet": "551289c47af622089e6f8cc75699df79e66490bbae50d7d36b6dabf9e0698967",
+    "reports/metrics.json": "4e85be531f5a6edb8ae981157c3acebd1c13ddab49fc3b93fd4e86b1ea21c972",
+    "subgraphs.jsonl.gz": "f64f86805606d55309443c65e65d49e874d22a66c15a3fa8359ef6e8fc96b31d"
+  }
+}

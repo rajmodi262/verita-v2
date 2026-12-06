@@ -1,0 +1,19 @@
+{
+  "median_minutes": 12.0,
+  "typology_multiplier": {
+    "FAN-IN": 1.0,
+    "FAN-OUT": 1.0,
+    "CYCLE": 1.6,
+    "SCATTER-GATHER": 1.4,
+    "GATHER-SCATTER": 1.4,
+    "BIPARTITE": 1.3,
+    "STACK": 1.5,
+    "RANDOM": 1.2,
+    "UNKNOWN": 1.0
+  },
+  "productive_hours": 6.5,
+  "analyst_hourly_rate": 55.0,
+  "miss_cost_rate": 1.0,
+  "min_analysts": 1,
+  "max_analysts": 20
+}

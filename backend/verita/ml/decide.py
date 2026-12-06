@@ -75,7 +75,7 @@ def label_delay_hours() -> int:
 
 
 def account_day_frame(dataset: Dataset) -> pd.DataFrame:
-    """Every account-day in hpo / calib / test, scored by its riskiest payment."""
+    """Every account-day in hpo / calib / test, scored by its riskiest payment in that split."""
     scores = dataset.processed_dir / "scores.parquet"
     if not scores.exists():
         msg = f"No scores for {dataset.name}; run `verita detect train`"
@@ -96,7 +96,10 @@ def account_day_frame(dataset: Dataset) -> pd.DataFrame:
             SELECT to_id, * EXCLUDE (from_id, to_id) FROM s WHERE to_id <> from_id
         ),
         ranked AS (
-            SELECT *, row_number() OVER (PARTITION BY account_id, day
+            -- Rank within each split, as the alert queue does (test payments only): on the
+            -- day a split boundary falls, an account-day's riskiest payment may sit in the other
+            -- split, and the frontier would then miss alerts the queue holds.
+            SELECT *, row_number() OVER (PARTITION BY account_id, day, split
                                          ORDER BY score DESC, txn_id) AS r FROM ends
         )
         SELECT r.account_id, r.day, r.score, r.split, r.typology_pred AS "group",

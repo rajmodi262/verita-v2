@@ -1,9 +1,8 @@
-import { QueryClient } from "@tanstack/react-query";
 import { render } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
 import { vi } from "vitest";
 
-import { Providers } from "../app/providers";
+import { makeQueryClient, Providers } from "../app/providers";
 import { routes } from "../app/router";
 
 export function json(body: unknown, status = 200): Response {
@@ -40,7 +39,9 @@ export function mockApi(handlers: Record<string, Handler>) {
 export const ANALYST = { id: 1, username: "priya", role: "analyst" } as const;
 
 export function renderAt(path: string) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // The app's own client (its session-expiry handling included), without retries.
+  const client = makeQueryClient();
+  client.setDefaultOptions({ queries: { retry: false, refetchOnWindowFocus: false } });
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   const view = render(
     <Providers client={client}>

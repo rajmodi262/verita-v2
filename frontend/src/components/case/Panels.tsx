@@ -3,6 +3,7 @@ import type { ChangeEvent } from "react";
 
 import type { CaseDetail, EvidenceItem } from "../../api/cases";
 import { parseCaseFile, verifyCaseFile } from "../../lib/caseFile";
+import type { PublishedKey } from "../../lib/caseFile";
 import type { CaseExport, FileCheck } from "../../lib/caseFile";
 import { dateTime } from "../../lib/format";
 import { GuillocheSeal } from "../seal/GuillocheSeal";
@@ -177,7 +178,7 @@ export function LedgerPanel({ detail }: { detail: CaseDetail }) {
 }
 
 /** Drop or choose a downloaded case file; it is verified here, in the browser. */
-export function VerifyDropzone({ publicKeyPem }: { publicKeyPem: string | undefined }) {
+export function VerifyDropzone({ publicKeys }: { publicKeys: readonly PublishedKey[] }) {
   const [result, setResult] = useState<FileCheck | null>(null);
   const [file, setFile] = useState<CaseExport | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -191,7 +192,7 @@ export function VerifyDropzone({ publicKeyPem }: { publicKeyPem: string | undefi
     try {
       const parsed = parseCaseFile(await file.text());
       setFile(parsed);
-      setResult(await verifyCaseFile(parsed, publicKeyPem));
+      setResult(await verifyCaseFile(parsed, publicKeys));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not read the file.");
     }
@@ -241,8 +242,10 @@ export function VerifyDropzone({ publicKeyPem }: { publicKeyPem: string | undefi
         <input type="file" accept="application/json,.json" onChange={onPick} />
       </label>
       <p className={styles.note}>
-        Checked with the published key (
-        {publicKeyPem ? "loaded" : "not loaded — using the key in the file"}). Nothing is uploaded.
+        {publicKeys.length > 0
+          ? `Checked against Verita's ${String(publicKeys.length)} published key${publicKeys.length === 1 ? "" : "s"}, never a key the file carries.`
+          : "Published keys not loaded yet: a file cannot verify until they are."}{" "}
+        Nothing is uploaded.
       </p>
       <div aria-live="polite">
         {error ? <p className={styles.bad}>{error}</p> : null}

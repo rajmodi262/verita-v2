@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "method": "count",
+  "fractions": {
+    "train": 0.6,
+    "hpo": 0.1,
+    "calib": 0.1,
+    "test": 0.2
+  },
+  "total": 5078345,
+  "seq_ranges": {
+    "train": [
+      0,
+      3047006
+    ],
+    "hpo": [
+      3047007,
+      3554841
+    ],
+    "calib": [
+      3554842,
+      4062675
+    ],
+    "test": [
+      4062676,
+      5078344
+    ]
+  },
+  "summary": {
+    "train": {
+      "rows": 3047007,
+      "laundering": 2298,
+      "laundering_rate": 0.000754,
+      "from": "2022-09-01T00:00:00",
+      "to": "2022-09-06T13:36:00"
+    },
+    "hpo": {
+      "rows": 507835,
+      "laundering": 558,
+      "laundering_rate": 0.001099,
+      "from": "2022-09-06T13:36:00",
+      "to": "2022-09-07T14:55:00"
+    },
+    "calib": {
+      "rows": 507834,
+      "laundering": 524,
+      "laundering_rate": 0.001032,
+      "from": "2022-09-07T14:55:00",
+      "to": "2022-09-08T16:12:00"
+    },
+    "test": {
+      "rows": 1015669,
+      "laundering": 1797,
+      "laundering_rate": 0.001769,
+      "from": "2022-09-08T16:12:00",
+      "to": "2022-09-18T16:18:00"
+    }
+  }
+}

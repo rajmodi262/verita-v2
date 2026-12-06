@@ -51,6 +51,9 @@ frontend/test-results/
 data/fixture/
 # demo pack (verita demo pack): shipped as a release asset, not committed
 demo-pack/
+# The Render demo ships its verified pack in git (render.yaml).
+!deploy/render/demo-pack/
+!deploy/render/demo-pack/**
 lighthouse-report/
 frontend/.lighthouseci/
 

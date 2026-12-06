@@ -108,7 +108,8 @@ def users_seed_demo(
 ) -> None:
     """Create the demo users. Password: VERITA_DEMO_PASSWORD, or a random one printed once."""
     settings = get_settings()
-    password = os.environ.get("VERITA_DEMO_PASSWORD") or secrets.token_urlsafe(12)
+    configured = settings.demo_password.get_secret_value() if settings.demo_password else ""
+    password = configured or secrets.token_urlsafe(12)
     factory = make_session_factory(make_engine(settings.database_url))
     created: list[str] = []
     with transaction(factory) as db:
@@ -126,7 +127,7 @@ def users_seed_demo(
         typer.echo("Demo users already exist; nothing changed.")
         return
     typer.echo(f"Created demo users: {', '.join(created)}")
-    if "VERITA_DEMO_PASSWORD" not in os.environ:
+    if not configured:
         typer.echo(f"Generated password (shown once): {password}")
 
 

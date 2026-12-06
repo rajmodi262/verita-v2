@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { ROLE_LABELS, useLogout } from "../../api/auth";
@@ -17,11 +18,28 @@ export const NAV_ITEMS = [
   { to: "/evidence-room", label: "Evidence room" },
 ] as const;
 
+/** The browser-tab title for a workspace path (alerts and cases by number, else the nav label). */
+export function pageTitle(path: string): string {
+  const m = /^\/(alerts|cases)\/(\d+)/.exec(path);
+  const name = m
+    ? m[1] === "alerts"
+      ? `Alert ${m[2] ?? ""}`
+      : `Case C-${m[2] ?? ""}`
+    : NAV_ITEMS.find((i) => path === i.to)?.label;
+  return name ? `${name} · Verita` : "Verita";
+}
+
 export function AppShell({ user }: { user: User }) {
   const { theme, toggle } = useTheme();
   const logout = useLogout();
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    document.title = pageTitle(location.pathname);
+  }, [location.pathname]);
+  // An alert is opened from the queue, so the queue stays highlighted while it is open.
+  const inAlert = location.pathname.startsWith("/alerts/");
 
   const onLogout = () => {
     logout.mutate(undefined, { onSettled: () => void navigate("/login", { replace: true }) });
@@ -45,7 +63,12 @@ export function AppShell({ user }: { user: User }) {
               <li key={item.to}>
                 <NavLink
                   to={item.to}
-                  className={({ isActive }) => cx(styles.navLink, isActive && styles.active)}
+                  className={({ isActive }) =>
+                    cx(
+                      styles.navLink,
+                      (isActive || (inAlert && item.to === "/queue")) && styles.active,
+                    )
+                  }
                 >
                   {item.label}
                 </NavLink>

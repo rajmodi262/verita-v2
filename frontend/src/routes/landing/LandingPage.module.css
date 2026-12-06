@@ -330,7 +330,9 @@
   padding: var(--space-3) var(--space-6);
   border: 1px solid var(--hero-flag);
   border-radius: 999px;
-  background: var(--hero-gold-glass);
+
+  /* Glass tint over an opaque base: the scene's floating glyphs must not show through it. */
+  background: linear-gradient(var(--hero-gold-glass), var(--hero-gold-glass)), var(--hero-sky-1);
   color: var(--hero-type-1);
   font-family: var(--font-title);
   font-size: var(--fs-body);
@@ -414,4 +416,39 @@
   height: 100%;
 
   --color-guilloche: var(--hero-type-2);
+}
+
+/* Without the 3D scene (phones, no WebGL) the words sit above and below the flat seal rather
+   than across it; the seal shrinks to leave room for them and the call to action. */
+@media (width < 900px) {
+  .stage {
+    --seal: min(260px, 70vw, 32svh);
+  }
+
+  .flatSeal svg {
+    width: var(--seal);
+    height: var(--seal);
+  }
+
+  .wordLeft,
+  .wordRight {
+    right: auto;
+    left: 50%;
+    text-align: center;
+  }
+
+  .wordLeft {
+    top: calc(50% - var(--seal) / 2 - var(--space-3));
+    transform: translate(-50%, -100%);
+  }
+
+  .wordRight {
+    top: calc(50% + var(--seal) / 2 + var(--space-3));
+    transform: translateX(-50%);
+  }
+
+  .wordSmall {
+    display: inline;
+    margin-right: 0.3em;
+  }
 }

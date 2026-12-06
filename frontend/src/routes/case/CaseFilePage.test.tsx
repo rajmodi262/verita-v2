@@ -11,7 +11,12 @@ import { ANALYST, json, mockApi, renderAt } from "../../test/utils";
 const MLRO = { id: 2, username: "marcus", role: "mlro" } as const;
 const fixture = (name: string) =>
   readFileSync(join(__dirname, "../../test/fixtures", name), "utf-8");
-const PUB = (JSON.parse(fixture("case-export.json")) as { public_key_pem: string }).public_key_pem;
+const FIXTURE = JSON.parse(fixture("case-export.json")) as {
+  public_key_pem: string;
+  items: Record<string, unknown>;
+  signature: { key_id: string };
+};
+const PUB = FIXTURE.public_key_pem;
 
 function api(routes: Record<string, Handler>, user: object = ANALYST) {
   return mockApi({
@@ -21,7 +26,7 @@ function api(routes: Record<string, Handler>, user: object = ANALYST) {
       json({
         keys: [
           {
-            key_id: "k".repeat(16),
+            key_id: FIXTURE.signature.key_id,
             algorithm: "Ed25519",
             public_key_pem: PUB,
             created_at: "2022",
@@ -136,10 +141,17 @@ it("approves, signs and shows the seal with exports", async () => {
       close: false,
     },
   });
+  let current = submitted;
   const { calls } = api(
     {
-      "GET /cases/1": () => json(submitted),
-      "POST /cases/1/approve": () => json(signed),
+      // Like the server: once approved, the case reads back as signed.
+      "GET /cases/1": () => json(current),
+      "POST /cases/1/approve": () => {
+        current = signed;
+        return json(signed);
+      },
+      "GET /cases/1/export.json": () =>
+        json({ ...FIXTURE, items: { ...FIXTURE.items, goaml: { schema_valid: true } } }),
       "GET /cases/1/verify-signature": () =>
         json({
           valid: true,
@@ -163,6 +175,10 @@ it("approves, signs and shows the seal with exports", async () => {
   expect(screen.getByRole("link", { name: /tampered copy/ })).toHaveAttribute(
     "href",
     "/api/v1/cases/1/export-tampered.json",
+  );
+  expect(await screen.findByRole("link", { name: "Download goAML report" })).toHaveAttribute(
+    "href",
+    "/api/v1/cases/1/export.goaml.xml",
   );
   expect(calls.some((c) => c.key === "POST /cases/1/approve")).toBe(true);
 });
@@ -200,7 +216,7 @@ it("verifies a dropped file in the browser and names the tampered leaf", async (
   });
   renderAt("/cases/1");
   const input = await screen.findByLabelText(/Drop a case-file JSON here/);
-  await screen.findByText(/published key \(loaded\)/);
+  await screen.findByText(/1 published key, never a key the file carries/);
   await user.upload(
     input,
     new File([fixture("case-export.json")], "case-42.json", { type: "application/json" }),
@@ -219,15 +235,26 @@ it("verifies a dropped file in the browser and names the tampered leaf", async (
 
 it("injects a demo fault by editing one amount", async () => {
   const user = userEvent.setup();
+  let faulty = false;
   const { calls } = api({
-    "GET /cases/1": () => json(caseDetail()),
-    "PUT /cases/1/narrative": () => json(caseDetail({}, true)),
+    "GET /cases/1": () => json(caseDetail({}, faulty)),
+    "PUT /cases/1/narrative": () => {
+      faulty = true;
+      return json(caseDetail({}, true));
+    },
   });
   renderAt("/cases/1");
+  const header = (await screen.findByRole("heading", { level: 1 })).closest("header")!;
+  expect(within(header).getByText("Verified")).toBeInTheDocument();
   await user.click(await screen.findByRole("button", { name: "Inject a fault (demo)" }));
   expect(
     await screen.findByText(/Injected a fault: 9,800.00 → 10,094.00 in sentence 2/),
   ).toBeInTheDocument();
+  // The header must follow the failed verification without a reload.
+  await waitFor(() => {
+    expect(within(header).queryByText("Verified")).not.toBeInTheDocument();
+  });
+  expect(within(header).getByText("Draft")).toBeInTheDocument();
   const put = calls.find((c) => c.key === "PUT /cases/1/narrative");
   const body = JSON.parse(put?.init.body as string) as { sentences: typeof SENTENCES };
   expect(body.sentences[1]?.text).toContain("10,094.00 US Dollar");

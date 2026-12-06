@@ -32,6 +32,9 @@ class Settings(BaseSettings):
 
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
 
+    # Password for `verita users seed-demo` (environment or .env); unset → a random one.
+    demo_password: SecretStr | None = None
+
     # Where the pipeline artifacts live, and which dataset the API serves.
     data_root: Path = REPO_ROOT
     dataset: str = "hi_small"

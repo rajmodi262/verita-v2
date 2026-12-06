@@ -128,6 +128,8 @@ function SignedPanel({ detail }: { detail: CaseDetail }) {
   const keys = usePublicKeys();
   const signed = useCaseExport(detail.id, sig !== null);
   if (!sig) return null;
+  // Only cases signed with a schema-valid goAML leaf can export one (the server 409s otherwise).
+  const goaml = signed.data?.items.goaml as { schema_valid?: boolean } | undefined;
   return (
     <Panel title="Signed case file" label="Seal">
       <div className={styles.sealRow}>
@@ -178,12 +180,17 @@ function SignedPanel({ detail }: { detail: CaseDetail }) {
         <a className={styles.download} href={exportUrl(detail.id, "pdf")} download>
           Download PDF
         </a>
+        {goaml?.schema_valid ? (
+          <a className={styles.download} href={exportUrl(detail.id, "goaml")} download>
+            Download goAML report
+          </a>
+        ) : null}
         <a className={styles.downloadGhost} href={exportUrl(detail.id, "tampered")} download>
           Download a tampered copy (demo)
         </a>
       </div>
       <h3 className={styles.subTitle}>Verify a file</h3>
-      <VerifyDropzone publicKeyPem={keys.data?.keys[0]?.public_key_pem} />
+      <VerifyDropzone publicKeys={keys.data?.keys ?? []} />
       <p className={styles.note}>
         Offline: <code>verita-verify case-{detail.id}.json --pubkey keys/verita-pub.pem</code>
       </p>
@@ -380,6 +387,9 @@ export default function CaseFilePage() {
       ) : null}
       <div aria-live="polite" className={styles.status}>
         {running ? <p>Drafting… ({job.data?.progress ?? "queued"})</p> : null}
+        {approve.isPending ? (
+          <p>Signing… building the Merkle tree and the Ed25519 signature.</p>
+        ) : null}
         {job.data?.status === "failed" ? (
           <p className={styles.bad}>Drafting failed: {job.data.error}</p>
         ) : null}

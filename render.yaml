@@ -1,0 +1,37 @@
+# Render Blueprint: the Verita demo on Render's free plan.
+#   verita-v2-api  Docker web service (deploy/render/Dockerfile): API + HI-Small demo pack in SQLite
+#   verita-v2-web  static site: the React app; /api/* is rewritten to verita-v2-api so the sign-in
+#               cookie stays same-origin
+# If Render gives the API a different onrender.com host than below, update the rewrite.
+services:
+  - type: web
+    name: verita-v2-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - key: VERITA_DEMO_PASSWORD # password for the demo users (analyst, mlro, ...)
+        sync: false
+      # Offline template summaries. For the LLM writer, set '["gemini","groq"]' and add
+      # GEMINI_API_KEY / GROQ_API_KEY in the dashboard.
+      - key: VERITA_LLM_PROVIDERS
+        value: "[]"
+
+  - type: web
+    name: verita-v2-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://verita-v2-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

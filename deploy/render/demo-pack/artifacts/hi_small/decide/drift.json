@@ -1,0 +1,1117 @@
+{
+  "baseline": "calib split",
+  "features_checked": [
+    "payment_format_code",
+    "s_out_n_7d",
+    "r_in_n_7d",
+    "s_out_n_1h",
+    "s_payees_1h",
+    "s_payees_24h",
+    "s_payees_7d",
+    "log_amount_received",
+    "self_transfer",
+    "log_amount_paid",
+    "currency_received_code",
+    "s_payers_7d",
+    "score"
+  ],
+  "excluded_time_anchored": [
+    "r_age_min",
+    "s_since_last_out_min",
+    "r_since_last_out_min",
+    "s_since_last_in_min",
+    "r_since_last_in_min",
+    "s_age_min"
+  ],
+  "by_day": [
+    {
+      "day": "2022-09-08",
+      "rows": 151769,
+      "features": [
+        {
+          "feature": "s_payers_7d",
+          "psi": 0.162942,
+          "severity": "moderate",
+          "ks_statistic": 0.17474,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 0.072966,
+          "severity": "none",
+          "ks_statistic": 0.097763,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 0.050983,
+          "severity": "none",
+          "ks_statistic": 0.090788,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 0.012873,
+          "severity": "none",
+          "ks_statistic": 0.035762,
+          "ks_pvalue": 2.554121688934225e-96
+        },
+        {
+          "feature": "score",
+          "psi": 0.011633,
+          "severity": "none",
+          "ks_statistic": 0.037035,
+          "ks_pvalue": 2.8153809394497214e-62
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 0.003366,
+          "severity": "none",
+          "ks_statistic": 0.030809,
+          "ks_pvalue": 1.3705877099931895e-71
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 0.001953,
+          "severity": "none",
+          "ks_statistic": 0.01546,
+          "ks_pvalue": 2.408111892359511e-18
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 0.001896,
+          "severity": "none",
+          "ks_statistic": 0.020679,
+          "ks_pvalue": 1.7471916697103682e-32
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 0.001891,
+          "severity": "none",
+          "ks_statistic": 0.022074,
+          "ks_pvalue": 5.902409403638059e-37
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 0.001884,
+          "severity": "none",
+          "ks_statistic": 0.015972,
+          "ks_pvalue": 1.4939637605729542e-19
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 0.001678,
+          "severity": "none",
+          "ks_statistic": 0.016745,
+          "ks_pvalue": 1.8985774489398415e-21
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 1.8e-05,
+          "severity": "none",
+          "ks_statistic": 0.003718,
+          "ks_pvalue": 0.18340709592721904
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.001278,
+          "ks_pvalue": 0.9989176991010842
+        }
+      ],
+      "max_psi": 0.162942,
+      "recalibrate": false
+    },
+    {
+      "day": "2022-09-09",
+      "rows": 654467,
+      "features": [
+        {
+          "feature": "s_payers_7d",
+          "psi": 0.567047,
+          "severity": "major",
+          "ks_statistic": 0.284855,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "score",
+          "psi": 0.529424,
+          "severity": "major",
+          "ks_statistic": 0.31697,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 0.331439,
+          "severity": "major",
+          "ks_statistic": 0.213425,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 0.191424,
+          "severity": "moderate",
+          "ks_statistic": 0.15565,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 0.180193,
+          "severity": "moderate",
+          "ks_statistic": 0.15516,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 0.088607,
+          "severity": "none",
+          "ks_statistic": 0.101615,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 0.012544,
+          "severity": "none",
+          "ks_statistic": 0.05602,
+          "ks_pvalue": 3.2425591326408336e-273
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 0.011873,
+          "severity": "none",
+          "ks_statistic": 0.052705,
+          "ks_pvalue": 7.227902881531583e-242
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 0.003997,
+          "severity": "none",
+          "ks_statistic": 0.016615,
+          "ks_pvalue": 2.0734252558795695e-24
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 0.003989,
+          "severity": "none",
+          "ks_statistic": 0.01516,
+          "ks_pvalue": 2.1541063624245342e-20
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 0.001453,
+          "severity": "none",
+          "ks_statistic": 0.013065,
+          "ks_pvalue": 2.9539666708896485e-15
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 4.3e-05,
+          "severity": "none",
+          "ks_statistic": 0.001685,
+          "ks_pvalue": 0.9385271345447953
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.00049,
+          "ks_pvalue": 1.0
+        }
+      ],
+      "max_psi": 0.567047,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-10",
+      "rows": 208325,
+      "features": [
+        {
+          "feature": "s_payers_7d",
+          "psi": 0.509283,
+          "severity": "major",
+          "ks_statistic": 0.281225,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 0.169195,
+          "severity": "moderate",
+          "ks_statistic": 0.150345,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 0.088439,
+          "severity": "none",
+          "ks_statistic": 0.06281,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "score",
+          "psi": 0.06747,
+          "severity": "none",
+          "ks_statistic": 0.039362,
+          "ks_pvalue": 5.925129167980791e-115
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 0.025636,
+          "severity": "none",
+          "ks_statistic": 0.06121,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 0.025429,
+          "severity": "none",
+          "ks_statistic": 0.060855,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 0.025427,
+          "severity": "none",
+          "ks_statistic": 0.060705,
+          "ks_pvalue": 8.3e-321
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 0.010149,
+          "severity": "none",
+          "ks_statistic": 0.04066,
+          "ks_pvalue": 4.350595367906145e-144
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 0.010079,
+          "severity": "none",
+          "ks_statistic": 0.039645,
+          "ks_pvalue": 5.293456698153093e-137
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 0.007654,
+          "severity": "none",
+          "ks_statistic": 0.02366,
+          "ks_pvalue": 4.62389617570033e-49
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 0.007482,
+          "severity": "none",
+          "ks_statistic": 0.05113,
+          "ks_pvalue": 1.2061751113828694e-227
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 0.000118,
+          "severity": "none",
+          "ks_statistic": 0.00385,
+          "ks_pvalue": 0.10289369708308382
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.00022,
+          "ks_pvalue": 1.0
+        }
+      ],
+      "max_psi": 0.509283,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-11",
+      "rows": 396,
+      "features": [
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "score",
+          "psi": 11.615013,
+          "severity": "major",
+          "ks_statistic": 0.936197,
+          "ks_pvalue": 0.0
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 2.759672,
+          "severity": "major",
+          "ks_statistic": 0.541856,
+          "ks_pvalue": 3.818016992421037e-109
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 2.7493,
+          "severity": "major",
+          "ks_statistic": 0.540461,
+          "ks_pvalue": 1.5464030872914016e-108
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 2.546873,
+          "severity": "major",
+          "ks_statistic": 0.514517,
+          "ks_pvalue": 1.2516824645854075e-97
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 2.392764,
+          "severity": "major",
+          "ks_statistic": 0.504955,
+          "ks_pvalue": 8.623456206213806e-94
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 2.166353,
+          "severity": "major",
+          "ks_statistic": 0.414276,
+          "ks_pvalue": 7.051213871520594e-62
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 1.392963,
+          "severity": "major",
+          "ks_statistic": 0.242622,
+          "ks_pvalue": 5.917304966254006e-21
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 1.370594,
+          "severity": "major",
+          "ks_statistic": 0.47866,
+          "ks_pvalue": 1.0176688082968632e-83
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 1.254952,
+          "severity": "major",
+          "ks_statistic": 0.463669,
+          "ks_pvalue": 2.7679882127208405e-78
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 1.233483,
+          "severity": "major",
+          "ks_statistic": 0.462057,
+          "ks_pvalue": 1.0318276067922085e-77
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 0.098488,
+          "severity": "none",
+          "ks_statistic": 0.100524,
+          "ks_pvalue": 0.0006295247003716346
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.309598,
+          "ks_pvalue": 4.014570309983974e-34
+        }
+      ],
+      "max_psi": 12.361894,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-12",
+      "rows": 281,
+      "features": [
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.934203,
+          "ks_pvalue": 7.128524862652427e-283
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 1.5827248941668263e-256
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 3.32514,
+          "severity": "major",
+          "ks_statistic": 0.480213,
+          "ks_pvalue": 4.064827315944394e-60
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 3.293375,
+          "severity": "major",
+          "ks_statistic": 0.477134,
+          "ks_pvalue": 2.6253739127242497e-59
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 3.238888,
+          "severity": "major",
+          "ks_statistic": 0.616722,
+          "ks_pvalue": 2.0171333907756735e-103
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 3.025848,
+          "severity": "major",
+          "ks_statistic": 0.523829,
+          "ks_pvalue": 2.4901267146421565e-72
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 2.732238,
+          "severity": "major",
+          "ks_statistic": 0.543502,
+          "ks_pvalue": 2.614924471910044e-78
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 2.503527,
+          "severity": "major",
+          "ks_statistic": 0.522434,
+          "ks_pvalue": 6.437898248112609e-72
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 2.259938,
+          "severity": "major",
+          "ks_statistic": 0.408479,
+          "ks_pvalue": 6.67753037756586e-43
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 1.274985,
+          "severity": "major",
+          "ks_statistic": 0.128797,
+          "ks_pvalue": 0.00015954584172478097
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 1.222325,
+          "severity": "major",
+          "ks_statistic": 0.435919,
+          "ks_pvalue": 4.3650679016666315e-49
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 0.095282,
+          "severity": "none",
+          "ks_statistic": 0.106648,
+          "ks_pvalue": 0.0030844477505198808
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.334662,
+          "ks_pvalue": 1.4570578428337057e-28
+        }
+      ],
+      "max_psi": 12.433805,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-13",
+      "rows": 184,
+      "features": [
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.938021,
+          "ks_pvalue": 9.313207916789797e-177
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 3.9630288316185696e-168
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 5.721747,
+          "severity": "major",
+          "ks_statistic": 0.560906,
+          "ks_pvalue": 4.30411648380801e-55
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 3.316485,
+          "severity": "major",
+          "ks_statistic": 0.629681,
+          "ks_pvalue": 3.7444903654989904e-71
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 3.285471,
+          "severity": "major",
+          "ks_statistic": 0.488335,
+          "ks_pvalue": 5.752102012543608e-41
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 3.259564,
+          "severity": "major",
+          "ks_statistic": 0.493141,
+          "ks_pvalue": 8.029102807181839e-42
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 3.181344,
+          "severity": "major",
+          "ks_statistic": 0.559511,
+          "ks_pvalue": 8.533241505156118e-55
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 2.946338,
+          "severity": "major",
+          "ks_statistic": 0.605702,
+          "ks_pvalue": 3.162117405342761e-65
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 2.342904,
+          "severity": "major",
+          "ks_statistic": 0.444743,
+          "ks_pvalue": 1.084163700563264e-33
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 1.41751,
+          "severity": "major",
+          "ks_statistic": 0.13871,
+          "ks_pvalue": 0.001500039259922136
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 1.077738,
+          "severity": "major",
+          "ks_statistic": 0.39687,
+          "ks_pvalue": 1.1935537769700486e-26
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 0.056819,
+          "severity": "none",
+          "ks_statistic": 0.118152,
+          "ks_pvalue": 0.01074841211254993
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.35379,
+          "ks_pvalue": 4.160684761042742e-21
+        }
+      ],
+      "max_psi": 12.433805,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-14",
+      "rows": 121,
+      "features": [
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.962425,
+          "ks_pvalue": 8.24962059041624e-136
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 1.0274272023101904e-110
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 5.551693,
+          "severity": "major",
+          "ks_statistic": 0.544152,
+          "ks_pvalue": 4.148251071912214e-34
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 4.079702,
+          "severity": "major",
+          "ks_statistic": 0.604383,
+          "ks_pvalue": 7.22100567576429e-43
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 3.565298,
+          "severity": "major",
+          "ks_statistic": 0.524983,
+          "ks_pvalue": 1.3584192621305137e-31
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 3.45319,
+          "severity": "major",
+          "ks_statistic": 0.525268,
+          "ks_pvalue": 1.2489421584239248e-31
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 2.866043,
+          "severity": "major",
+          "ks_statistic": 0.51127,
+          "ks_pvalue": 7.202003704089505e-30
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 2.789941,
+          "severity": "major",
+          "ks_statistic": 0.51299,
+          "ks_pvalue": 4.410170163946331e-30
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 2.788198,
+          "severity": "major",
+          "ks_statistic": 0.542757,
+          "ks_pvalue": 6.3844265552352095e-34
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 2.30534,
+          "severity": "major",
+          "ks_statistic": 0.36951,
+          "ks_pvalue": 2.498105684555607e-15
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 1.538419,
+          "severity": "major",
+          "ks_statistic": 0.235817,
+          "ks_pvalue": 2.107159291877617e-06
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 0.483618,
+          "severity": "major",
+          "ks_statistic": 0.153396,
+          "ks_pvalue": 0.005954120685415565
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.334162,
+          "ks_pvalue": 1.5070228078873604e-12
+        }
+      ],
+      "max_psi": 12.433805,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-15",
+      "rows": 46,
+      "features": [
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.98148,
+          "ks_pvalue": 2.960651741773941e-66
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 2.304773969271361e-42
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 8.164727,
+          "severity": "major",
+          "ks_statistic": 0.727366,
+          "ks_pvalue": 2.5693659809681254e-25
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 6.512106,
+          "severity": "major",
+          "ks_statistic": 0.570562,
+          "ks_pvalue": 1.0819616215937061e-14
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 4.237242,
+          "severity": "major",
+          "ks_statistic": 0.533826,
+          "ks_pvalue": 8.98299857753854e-13
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 4.17225,
+          "severity": "major",
+          "ks_statistic": 0.522507,
+          "ks_pvalue": 3.230655726927011e-12
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 4.095641,
+          "severity": "major",
+          "ks_statistic": 0.533161,
+          "ks_pvalue": 9.695032842363261e-13
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 3.056891,
+          "severity": "major",
+          "ks_statistic": 0.340268,
+          "ks_pvalue": 2.9507929636925644e-05
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 2.022517,
+          "severity": "major",
+          "ks_statistic": 0.446775,
+          "ks_pvalue": 6.8269561977204215e-09
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 1.926213,
+          "severity": "major",
+          "ks_statistic": 0.44538,
+          "ks_pvalue": 7.751537317143487e-09
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 1.758919,
+          "severity": "major",
+          "ks_statistic": 0.25516,
+          "ks_pvalue": 0.003967484309748803
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 0.104059,
+          "severity": "moderate",
+          "ks_statistic": 0.106123,
+          "ks_pvalue": 0.6393966334177743
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.370094,
+          "ks_pvalue": 3.6769023560561832e-06
+        }
+      ],
+      "max_psi": 12.433805,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-16",
+      "rows": 46,
+      "features": [
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.996365,
+          "ks_pvalue": 8.292481808981866e-86
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 2.304773969271361e-42
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 11.977691,
+          "severity": "major",
+          "ks_statistic": 0.87954,
+          "ks_pvalue": 1.0921549520654407e-42
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 8.875695,
+          "severity": "major",
+          "ks_statistic": 0.598212,
+          "ks_pvalue": 2.9246959192000163e-16
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 6.451283,
+          "severity": "major",
+          "ks_statistic": 0.579523,
+          "ks_pvalue": 3.4519359228737242e-15
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 6.376485,
+          "severity": "major",
+          "ks_statistic": 0.579083,
+          "ks_pvalue": 3.653331884939281e-15
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 5.533452,
+          "severity": "major",
+          "ks_statistic": 0.462395,
+          "ks_pvalue": 1.5924956377271766e-09
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 5.481209,
+          "severity": "major",
+          "ks_statistic": 0.533732,
+          "ks_pvalue": 9.08075123418668e-13
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 5.023903,
+          "severity": "major",
+          "ks_statistic": 0.545292,
+          "ks_pvalue": 2.3638368230273536e-13
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 5.022005,
+          "severity": "major",
+          "ks_statistic": 0.432322,
+          "ks_pvalue": 2.486548371498006e-08
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 2.627481,
+          "severity": "major",
+          "ks_statistic": 0.532337,
+          "ks_pvalue": 1.0653408649970859e-12
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 1.345508,
+          "severity": "major",
+          "ks_statistic": 0.158786,
+          "ks_pvalue": 0.17634987590368478
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.413573,
+          "ks_pvalue": 1.2329033330913431e-07
+        }
+      ],
+      "max_psi": 12.433805,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-17",
+      "rows": 23,
+      "features": [
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.995005,
+          "ks_pvalue": 9.338461646695982e-49
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 2.1173973631803084e-21
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 8.548568,
+          "severity": "major",
+          "ks_statistic": 0.686035,
+          "ks_pvalue": 2.7079413056781873e-11
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 7.549825,
+          "severity": "major",
+          "ks_statistic": 0.62203,
+          "ks_pvalue": 4.0709122067570554e-09
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 6.902169,
+          "severity": "major",
+          "ks_statistic": 0.522902,
+          "ks_pvalue": 2.2136985638063636e-06
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 6.850642,
+          "severity": "major",
+          "ks_statistic": 0.522922,
+          "ks_pvalue": 2.211226454084967e-06
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 5.99846,
+          "severity": "major",
+          "ks_statistic": 0.677397,
+          "ks_pvalue": 5.6072534790369313e-11
+        },
+        {
+          "feature": "s_payees_7d",
+          "psi": 5.898646,
+          "severity": "major",
+          "ks_statistic": 0.587892,
+          "ks_pvalue": 4.270601952584991e-08
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 5.29382,
+          "severity": "major",
+          "ks_statistic": 0.490253,
+          "ks_pvalue": 1.2732206018934442e-05
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 4.451782,
+          "severity": "major",
+          "ks_statistic": 0.288482,
+          "ks_pvalue": 0.034498516741692464
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 2.195473,
+          "severity": "major",
+          "ks_statistic": 0.488858,
+          "ks_pvalue": 1.3675991793251723e-05
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 2.035435,
+          "severity": "major",
+          "ks_statistic": 0.354438,
+          "ks_pvalue": 0.004325145842795752
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.370094,
+          "ks_pvalue": 0.002466382493338526
+        }
+      ],
+      "max_psi": 12.433805,
+      "recalibrate": true
+    },
+    {
+      "day": "2022-09-18",
+      "rows": 11,
+      "features": [
+        {
+          "feature": "s_payees_7d",
+          "psi": 12.660277,
+          "severity": "major",
+          "ks_statistic": 0.826665,
+          "ks_pvalue": 8.750745742657693e-09
+        },
+        {
+          "feature": "score",
+          "psi": 12.433805,
+          "severity": "major",
+          "ks_statistic": 0.99904,
+          "ks_pvalue": 1.3296652719824603e-30
+        },
+        {
+          "feature": "payment_format_code",
+          "psi": 12.361894,
+          "severity": "major",
+          "ks_statistic": 0.877585,
+          "ks_pvalue": 1.8503533542375477e-10
+        },
+        {
+          "feature": "s_payers_7d",
+          "psi": 11.977691,
+          "severity": "major",
+          "ks_statistic": 0.87954,
+          "ks_pvalue": 1.5499902845505166e-10
+        },
+        {
+          "feature": "r_in_n_7d",
+          "psi": 11.73477,
+          "severity": "major",
+          "ks_statistic": 0.742647,
+          "ks_pvalue": 9.285888187241362e-07
+        },
+        {
+          "feature": "s_payees_24h",
+          "psi": 9.254853,
+          "severity": "major",
+          "ks_statistic": 0.59283,
+          "ks_pvalue": 0.0003240098390064871
+        },
+        {
+          "feature": "s_out_n_7d",
+          "psi": 9.034479,
+          "severity": "major",
+          "ks_statistic": 0.674145,
+          "ks_pvalue": 1.8103448951850562e-05
+        },
+        {
+          "feature": "log_amount_received",
+          "psi": 8.985024,
+          "severity": "major",
+          "ks_statistic": 0.54561,
+          "ks_pvalue": 0.0013435009222171389
+        },
+        {
+          "feature": "log_amount_paid",
+          "psi": 7.638154,
+          "severity": "major",
+          "ks_statistic": 0.455051,
+          "ks_pvalue": 0.013362241531776675
+        },
+        {
+          "feature": "s_out_n_1h",
+          "psi": 3.980128,
+          "severity": "major",
+          "ks_statistic": 0.486301,
+          "ks_pvalue": 0.006416843996077337
+        },
+        {
+          "feature": "s_payees_1h",
+          "psi": 2.166485,
+          "severity": "major",
+          "ks_statistic": 0.484906,
+          "ks_pvalue": 0.0066388400478955
+        },
+        {
+          "feature": "currency_received_code",
+          "psi": 2.161609,
+          "severity": "major",
+          "ks_statistic": 0.1081,
+          "ks_pvalue": 0.9976475798039289
+        },
+        {
+          "feature": "self_transfer",
+          "psi": 0.0,
+          "severity": "none",
+          "ks_statistic": 0.251517,
+          "ks_pvalue": 0.420170553524878
+        }
+      ],
+      "max_psi": 12.660277,
+      "recalibrate": true
+    }
+  ]
+}
