@@ -1,0 +1,72 @@
+{
+  "floor": 0.0012285748895704402,
+  "by_day": {
+    "2022-09-08": {
+      "alerts": 18547,
+      "outside_expected": 1.6972,
+      "outside_account_days": 51528,
+      "outside_positives": 1
+    },
+    "2022-09-09": {
+      "alerts": 140208,
+      "outside_expected": 26.5069,
+      "outside_account_days": 206476,
+      "outside_positives": 3
+    },
+    "2022-09-10": {
+      "alerts": 33988,
+      "outside_expected": 2.7161,
+      "outside_account_days": 114035,
+      "outside_positives": 0
+    },
+    "2022-09-11": {
+      "alerts": 338,
+      "outside_expected": 0.0,
+      "outside_account_days": 1,
+      "outside_positives": 1
+    },
+    "2022-09-12": {
+      "alerts": 239,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    },
+    "2022-09-13": {
+      "alerts": 146,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    },
+    "2022-09-14": {
+      "alerts": 95,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    },
+    "2022-09-15": {
+      "alerts": 38,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    },
+    "2022-09-16": {
+      "alerts": 35,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    },
+    "2022-09-17": {
+      "alerts": 21,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    },
+    "2022-09-18": {
+      "alerts": 10,
+      "outside_expected": 0.0,
+      "outside_account_days": 0,
+      "outside_positives": 0
+    }
+  },
+  "note": "Expected positives below the alert floor count against every plan's recall."
+}

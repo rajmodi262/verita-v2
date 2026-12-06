@@ -1,0 +1,260 @@
+{
+  "id": 1,
+  "name": "lgbm_champion",
+  "dataset": "hi_small",
+  "git_revision": "ad7123f4bc044f67e06e37c09e7362ba3d450012+dirty",
+  "champion_sha256": "c9974d76c45e1a017241b99a37aa4241076dd70a39cad2648eb37b931798c321",
+  "features_sha256": "44c623ae0d2d44f055a104c8f1cbfd9344b390251cf9d10a95c7f66b0d91667f",
+  "threshold": 0.6102508151862566,
+  "metrics": {
+    "alert_floor": 0.0012285748895704402,
+    "floor_recall": 0.99,
+    "test": {
+      "rows": 1015669,
+      "positives": 1797,
+      "threshold": 0.610251,
+      "tp": 745,
+      "fp": 422,
+      "fn": 1052,
+      "precision": 0.638389,
+      "recall": 0.41458,
+      "f1": {
+        "value": 0.502699,
+        "low": 0.440091,
+        "high": 0.591136
+      },
+      "pr_auc": {
+        "value": 0.493872,
+        "low": 0.409302,
+        "high": 0.601853
+      },
+      "recall_at_precision_0_5": {
+        "value": 0.480245,
+        "low": 0.385057,
+        "high": 0.603514
+      },
+      "base_rate": 0.001769
+    }
+  },
+  "is_champion": true,
+  "created_at": "2026-10-19 21:27:14.327509+00:00",
+  "status": "champion",
+  "proposed_by": "pipeline",
+  "validation": {
+    "report_version": 1,
+    "policy_version": 1,
+    "dataset": "hi_small",
+    "champion_sha256": "c9974d76c45e1a017241b99a37aa4241076dd70a39cad2648eb37b931798c321",
+    "passed": true,
+    "gates": [
+      {
+        "gate": "f1_ci_low",
+        "passed": true,
+        "value": 0.440091,
+        "limit": 0.15,
+        "rule": "lower bound of the test-split F1 95% interval \u2265 limit"
+      },
+      {
+        "gate": "beats_incumbent",
+        "passed": true,
+        "value": true,
+        "limit": true,
+        "rule": "champion F1 interval lies entirely above the rules incumbent's"
+      },
+      {
+        "gate": "seed_stability",
+        "passed": true,
+        "value": 0.004885,
+        "limit": 0.03,
+        "rule": "standard deviation of test F1 across training seeds \u2264 limit"
+      },
+      {
+        "gate": "calibration",
+        "passed": true,
+        "value": 0.002033,
+        "limit": 0.02,
+        "rule": "expected calibration error after isotonic, held-out split \u2264 limit"
+      },
+      {
+        "gate": "leakage_label_shuffle",
+        "passed": true,
+        "value": 1.191,
+        "limit": 3.0,
+        "rule": "with shuffled labels, test PR-AUC \u00f7 base rate \u2264 limit (no learnable leakage)"
+      },
+      {
+        "gate": "drift",
+        "passed": true,
+        "value": 0.231,
+        "limit": 0.25,
+        "rule": "share of monitored features with major PSI drift on any day of \u2265 1000 rows \u2264 limit (no assessable day fails the gate)"
+      },
+      {
+        "gate": "typology_coverage",
+        "passed": true,
+        "value": 0,
+        "limit": 0,
+        "rule": "every typology with \u2265 20 test positives has recall measured"
+      }
+    ],
+    "performance": {
+      "champion_f1": {
+        "value": 0.502699,
+        "low": 0.440091,
+        "high": 0.591136
+      },
+      "champion_pr_auc": {
+        "value": 0.493872,
+        "low": 0.409302,
+        "high": 0.601853
+      },
+      "incumbent_f1": {
+        "value": 0.073113,
+        "low": 0.063399,
+        "high": 0.089018
+      },
+      "test_positives": 1797,
+      "threshold": 0.610251
+    },
+    "per_typology": [
+      {
+        "typology": "BIPARTITE",
+        "support": 74,
+        "recall": {
+          "value": 0.310811,
+          "low": 0.216908,
+          "high": 0.423386
+        }
+      },
+      {
+        "typology": "CYCLE",
+        "support": 109,
+        "recall": {
+          "value": 0.40367,
+          "low": 0.316364,
+          "high": 0.497534
+        }
+      },
+      {
+        "typology": "FAN-IN",
+        "support": 137,
+        "recall": {
+          "value": 0.649635,
+          "low": 0.566657,
+          "high": 0.724451
+        }
+      },
+      {
+        "typology": "FAN-OUT",
+        "support": 140,
+        "recall": {
+          "value": 0.65,
+          "low": 0.567945,
+          "high": 0.724043
+        }
+      },
+      {
+        "typology": "GATHER-SCATTER",
+        "support": 401,
+        "recall": {
+          "value": 0.668329,
+          "low": 0.620842,
+          "high": 0.712622
+        }
+      },
+      {
+        "typology": "RANDOM",
+        "support": 86,
+        "recall": {
+          "value": 0.290698,
+          "low": 0.205326,
+          "high": 0.393968
+        }
+      },
+      {
+        "typology": "SCATTER-GATHER",
+        "support": 252,
+        "recall": {
+          "value": 0.638889,
+          "low": 0.57791,
+          "high": 0.695697
+        }
+      },
+      {
+        "typology": "STACK",
+        "support": 140,
+        "recall": {
+          "value": 0.292857,
+          "low": 0.223815,
+          "high": 0.372963
+        }
+      },
+      {
+        "typology": "UNATTRIBUTED",
+        "support": 458,
+        "recall": {
+          "value": 0.00655,
+          "low": 0.00223,
+          "high": 0.019079
+        }
+      }
+    ],
+    "drift": {
+      "days_assessed": [
+        "2022-09-08",
+        "2022-09-09",
+        "2022-09-10"
+      ],
+      "days_below_volume_floor": [
+        {
+          "day": "2022-09-11",
+          "rows": 396
+        },
+        {
+          "day": "2022-09-12",
+          "rows": 281
+        },
+        {
+          "day": "2022-09-13",
+          "rows": 184
+        },
+        {
+          "day": "2022-09-14",
+          "rows": 121
+        },
+        {
+          "day": "2022-09-15",
+          "rows": 46
+        },
+        {
+          "day": "2022-09-16",
+          "rows": 46
+        },
+        {
+          "day": "2022-09-17",
+          "rows": 23
+        },
+        {
+          "day": "2022-09-18",
+          "rows": 11
+        }
+      ],
+      "major_drift_features": [
+        "s_payees_7d",
+        "s_payers_7d",
+        "score"
+      ]
+    },
+    "limitations": [
+      "Trained and evaluated on synthetic data (IBM AML); says nothing about real banks.",
+      "Detection gates measure the test split only; they do not replace ongoing monitoring."
+    ]
+  },
+  "validation_sha256": "dfcc0c65e15f4b432a109d55b82ee0cfe17b350f355aa74ceeba5609767e435b",
+  "approved_by_id": null,
+  "approved_at": null,
+  "promoted_by_id": null,
+  "promoted_at": null,
+  "decision_note": null,
+  "bypass_reason": "Put into service before model governance existed (migration 0005); validate it with `verita models validate` and re-promote through review."
+}

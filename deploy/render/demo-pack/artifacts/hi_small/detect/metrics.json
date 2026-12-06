@@ -1,0 +1,943 @@
+{
+  "dataset": "hi_small",
+  "config": {
+    "trials": 40,
+    "n_boot": 1000,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "negative_rate": 0.2,
+    "block_minutes": 360,
+    "max_rounds": 2000,
+    "early_stopping": 100,
+    "shap_rows": 20000
+  },
+  "split_sizes": {
+    "train": {
+      "rows": 3047007,
+      "laundering": 2298
+    },
+    "hpo": {
+      "rows": 507835,
+      "laundering": 558
+    },
+    "calib": {
+      "rows": 507834,
+      "laundering": 524
+    },
+    "test": {
+      "rows": 1015669,
+      "laundering": 1797
+    }
+  },
+  "hpo": {
+    "params": {
+      "learning_rate": 0.03675372180653912,
+      "num_leaves": 23,
+      "min_data_in_leaf": 194,
+      "feature_fraction": 0.7892019515165315,
+      "lambda_l2": 8.744842866567051
+    },
+    "hpo_f1": 0.494226,
+    "trials": 40
+  },
+  "threshold": 0.6102508151862566,
+  "models": [
+    {
+      "model": "rules_incumbent",
+      "test": {
+        "rows": 1015669,
+        "positives": 1797,
+        "threshold": 4.651317,
+        "tp": 124,
+        "fp": 1471,
+        "fn": 1673,
+        "precision": 0.077743,
+        "recall": 0.069004,
+        "f1": {
+          "value": 0.073113,
+          "low": 0.063399,
+          "high": 0.089018
+        },
+        "pr_auc": {
+          "value": 0.014533,
+          "low": 0.011259,
+          "high": 0.022774
+        },
+        "recall_at_precision_0_5": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "base_rate": 0.001769
+      },
+      "test_bulk": {
+        "rows": 1014561,
+        "positives": 1142,
+        "threshold": 4.651317,
+        "tp": 87,
+        "fp": 1469,
+        "fn": 1055,
+        "precision": 0.055913,
+        "recall": 0.076182,
+        "f1": {
+          "value": 0.064492,
+          "low": 0.057017,
+          "high": 0.07236
+        },
+        "pr_auc": {
+          "value": 0.009277,
+          "low": 0.007275,
+          "high": 0.011755
+        },
+        "recall_at_precision_0_5": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "base_rate": 0.001126
+      },
+      "test_tail": {
+        "rows": 1108,
+        "positives": 655,
+        "threshold": 4.651317,
+        "tp": 37,
+        "fp": 2,
+        "fn": 618,
+        "precision": 0.948718,
+        "recall": 0.056489,
+        "f1": {
+          "value": 0.106628,
+          "low": 0.069423,
+          "high": 0.142857
+        },
+        "pr_auc": {
+          "value": 0.661234,
+          "low": 0.640615,
+          "high": 0.6805
+        },
+        "recall_at_precision_0_5": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "base_rate": 0.591155
+      },
+      "rules": {
+        "tuned_on": "train",
+        "threshold": 4.651317,
+        "train_base_rate": 0.00075418,
+        "rules": [
+          {
+            "rule": "structuring",
+            "typology": "STRUCTURING",
+            "description": "USD amount in [90% of 10k, 10k) and the payer already sent \u2265 1 payments in 24h",
+            "params": [
+              0.9,
+              1.0
+            ],
+            "weight": 0.990576,
+            "enabled": true,
+            "train_alerts": 23143,
+            "train_laundering_caught": 47
+          },
+          {
+            "rule": "velocity",
+            "typology": "VELOCITY",
+            "description": "payer sent \u2265 500 payments in the past hour",
+            "params": [
+              500.0
+            ],
+            "weight": 0.719596,
+            "enabled": true,
+            "train_alerts": 109763,
+            "train_laundering_caught": 170
+          },
+          {
+            "rule": "fan_out",
+            "typology": "FAN-OUT",
+            "description": "payer paid \u2265 20 distinct payees in 24h",
+            "params": [
+              20.0
+            ],
+            "weight": 0.648689,
+            "enabled": true,
+            "train_alerts": 248826,
+            "train_laundering_caught": 359
+          },
+          {
+            "rule": "fan_in",
+            "typology": "FAN-IN",
+            "description": "payee was paid by \u2265 5 distinct payers in 24h",
+            "params": [
+              5.0
+            ],
+            "weight": 1.966584,
+            "enabled": true,
+            "train_alerts": 33769,
+            "train_laundering_caught": 182
+          },
+          {
+            "rule": "rapid_pass_through",
+            "typology": "PASS-THROUGH",
+            "description": "payer received money < 4320 min ago and sends \u2265 $5,000",
+            "params": [
+              4320.0,
+              5000.0
+            ],
+            "weight": 0.678449,
+            "enabled": true,
+            "train_alerts": 627709,
+            "train_laundering_caught": 933
+          },
+          {
+            "rule": "round_tripping",
+            "typology": "CYCLE",
+            "description": "the payment closes a time-ordered cycle of \u2264 3 payments back to the payer",
+            "params": [
+              3.0
+            ],
+            "weight": 4.651317,
+            "enabled": true,
+            "train_alerts": 1608,
+            "train_laundering_caught": 127
+          },
+          {
+            "rule": "high_value",
+            "typology": "HIGH-VALUE",
+            "description": "USD amount \u2265 $57,209,889 (top of the training distribution)",
+            "params": [
+              57209889.35674425
+            ],
+            "weight": 1.875685,
+            "enabled": true,
+            "train_alerts": 3048,
+            "train_laundering_caught": 15
+          }
+        ]
+      },
+      "rule_hits_test": [
+        {
+          "rule": "structuring",
+          "alerts": 8112,
+          "laundering": 33
+        },
+        {
+          "rule": "velocity",
+          "alerts": 42904,
+          "laundering": 71
+        },
+        {
+          "rule": "fan_out",
+          "alerts": 96097,
+          "laundering": 129
+        },
+        {
+          "rule": "fan_in",
+          "alerts": 14781,
+          "laundering": 154
+        },
+        {
+          "rule": "rapid_pass_through",
+          "alerts": 190367,
+          "laundering": 901
+        },
+        {
+          "rule": "round_tripping",
+          "alerts": 1595,
+          "laundering": 124
+        },
+        {
+          "rule": "high_value",
+          "alerts": 691,
+          "laundering": 2
+        }
+      ]
+    },
+    {
+      "model": "lgbm_transaction_only",
+      "test": {
+        "rows": 1015669,
+        "positives": 1797,
+        "threshold": 0.245592,
+        "tp": 404,
+        "fp": 964,
+        "fn": 1393,
+        "precision": 0.295322,
+        "recall": 0.224819,
+        "f1": {
+          "value": 0.255292,
+          "low": 0.179681,
+          "high": 0.365338
+        },
+        "pr_auc": {
+          "value": 0.178283,
+          "low": 0.115728,
+          "high": 0.356998
+        },
+        "recall_at_precision_0_5": {
+          "value": 0.063439,
+          "low": 0.009719,
+          "high": 0.343378
+        },
+        "base_rate": 0.001769
+      },
+      "test_bulk": {
+        "rows": 1014561,
+        "positives": 1142,
+        "threshold": 0.245592,
+        "tp": 166,
+        "fp": 959,
+        "fn": 976,
+        "precision": 0.147556,
+        "recall": 0.145359,
+        "f1": {
+          "value": 0.146449,
+          "low": 0.067927,
+          "high": 0.197377
+        },
+        "pr_auc": {
+          "value": 0.078179,
+          "low": 0.049586,
+          "high": 0.119455
+        },
+        "recall_at_precision_0_5": {
+          "value": 0.009632,
+          "low": 0.0,
+          "high": 0.032132
+        },
+        "base_rate": 0.001126
+      },
+      "test_tail": {
+        "rows": 1108,
+        "positives": 655,
+        "threshold": 0.245592,
+        "tp": 238,
+        "fp": 5,
+        "fn": 417,
+        "precision": 0.979424,
+        "recall": 0.363359,
+        "f1": {
+          "value": 0.530067,
+          "low": 0.411452,
+          "high": 0.610742
+        },
+        "pr_auc": {
+          "value": 0.973348,
+          "low": 0.962331,
+          "high": 0.986582
+        },
+        "recall_at_precision_0_5": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "base_rate": 0.591155
+      },
+      "features": 12,
+      "best_iteration": 169
+    },
+    {
+      "model": "lgbm_champion",
+      "test": {
+        "rows": 1015669,
+        "positives": 1797,
+        "threshold": 0.610251,
+        "tp": 745,
+        "fp": 422,
+        "fn": 1052,
+        "precision": 0.638389,
+        "recall": 0.41458,
+        "f1": {
+          "value": 0.502699,
+          "low": 0.440091,
+          "high": 0.591136
+        },
+        "pr_auc": {
+          "value": 0.493872,
+          "low": 0.409302,
+          "high": 0.601853
+        },
+        "recall_at_precision_0_5": {
+          "value": 0.480245,
+          "low": 0.385057,
+          "high": 0.603514
+        },
+        "base_rate": 0.001769
+      },
+      "test_bulk": {
+        "rows": 1014561,
+        "positives": 1142,
+        "threshold": 0.610251,
+        "tp": 369,
+        "fp": 406,
+        "fn": 773,
+        "precision": 0.476129,
+        "recall": 0.323117,
+        "f1": {
+          "value": 0.384977,
+          "low": 0.324759,
+          "high": 0.444585
+        },
+        "pr_auc": {
+          "value": 0.345354,
+          "low": 0.280647,
+          "high": 0.418636
+        },
+        "recall_at_precision_0_5": {
+          "value": 0.310858,
+          "low": 0.24038,
+          "high": 0.392738
+        },
+        "base_rate": 0.001126
+      },
+      "test_tail": {
+        "rows": 1108,
+        "positives": 655,
+        "threshold": 0.610251,
+        "tp": 376,
+        "fp": 16,
+        "fn": 279,
+        "precision": 0.959184,
+        "recall": 0.574046,
+        "f1": {
+          "value": 0.718243,
+          "low": 0.687041,
+          "high": 0.76956
+        },
+        "pr_auc": {
+          "value": 0.950848,
+          "low": 0.936298,
+          "high": 0.96817
+        },
+        "recall_at_precision_0_5": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "base_rate": 0.591155
+      },
+      "features": 44,
+      "best_iteration": 742
+    }
+  ],
+  "seeds": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "f1": [
+      0.502699,
+      0.512873,
+      0.509498,
+      0.505002,
+      0.51397
+    ],
+    "f1_mean": 0.508808,
+    "f1_std": 0.004885,
+    "pr_auc": [
+      0.493872,
+      0.501825,
+      0.510287,
+      0.503242,
+      0.504083
+    ],
+    "pr_auc_mean": 0.502662
+  },
+  "per_typology": [
+    {
+      "typology": "BIPARTITE",
+      "support": 74,
+      "detected": 23,
+      "recall": {
+        "value": 0.310811,
+        "low": 0.216908,
+        "high": 0.423386
+      }
+    },
+    {
+      "typology": "CYCLE",
+      "support": 109,
+      "detected": 44,
+      "recall": {
+        "value": 0.40367,
+        "low": 0.316364,
+        "high": 0.497534
+      }
+    },
+    {
+      "typology": "FAN-IN",
+      "support": 137,
+      "detected": 89,
+      "recall": {
+        "value": 0.649635,
+        "low": 0.566657,
+        "high": 0.724451
+      }
+    },
+    {
+      "typology": "FAN-OUT",
+      "support": 140,
+      "detected": 91,
+      "recall": {
+        "value": 0.65,
+        "low": 0.567945,
+        "high": 0.724043
+      }
+    },
+    {
+      "typology": "GATHER-SCATTER",
+      "support": 401,
+      "detected": 268,
+      "recall": {
+        "value": 0.668329,
+        "low": 0.620842,
+        "high": 0.712622
+      }
+    },
+    {
+      "typology": "RANDOM",
+      "support": 86,
+      "detected": 25,
+      "recall": {
+        "value": 0.290698,
+        "low": 0.205326,
+        "high": 0.393968
+      }
+    },
+    {
+      "typology": "SCATTER-GATHER",
+      "support": 252,
+      "detected": 161,
+      "recall": {
+        "value": 0.638889,
+        "low": 0.57791,
+        "high": 0.695697
+      }
+    },
+    {
+      "typology": "STACK",
+      "support": 140,
+      "detected": 41,
+      "recall": {
+        "value": 0.292857,
+        "low": 0.223815,
+        "high": 0.372963
+      }
+    },
+    {
+      "typology": "UNATTRIBUTED",
+      "support": 458,
+      "detected": 3,
+      "recall": {
+        "value": 0.00655,
+        "low": 0.00223,
+        "high": 0.019079
+      }
+    }
+  ],
+  "ablation": [
+    {
+      "removed_group": "transaction",
+      "removed_features": 12,
+      "f1": {
+        "value": 0.147462,
+        "low": 0.097472,
+        "high": 0.291425
+      },
+      "champion_minus_this": {
+        "value": 0.355237,
+        "low": 0.279177,
+        "high": 0.389308
+      }
+    },
+    {
+      "removed_group": "velocity",
+      "removed_features": 12,
+      "f1": {
+        "value": 0.472169,
+        "low": 0.395368,
+        "high": 0.587899
+      },
+      "champion_minus_this": {
+        "value": 0.03053,
+        "low": -0.004516,
+        "high": 0.048963
+      }
+    },
+    {
+      "removed_group": "fan",
+      "removed_features": 12,
+      "f1": {
+        "value": 0.40772,
+        "low": 0.347792,
+        "high": 0.496991
+      },
+      "champion_minus_this": {
+        "value": 0.094979,
+        "low": 0.070479,
+        "high": 0.123505
+      }
+    },
+    {
+      "removed_group": "recency",
+      "removed_features": 6,
+      "f1": {
+        "value": 0.495582,
+        "low": 0.420414,
+        "high": 0.590587
+      },
+      "champion_minus_this": {
+        "value": 0.007117,
+        "low": -0.019897,
+        "high": 0.034576
+      }
+    },
+    {
+      "removed_group": "cycle",
+      "removed_features": 2,
+      "f1": {
+        "value": 0.485215,
+        "low": 0.422902,
+        "high": 0.572799
+      },
+      "champion_minus_this": {
+        "value": 0.017484,
+        "low": 0.00855,
+        "high": 0.02465
+      }
+    }
+  ],
+  "imbalance": [
+    {
+      "variant": "subsample_negatives_20pct (default)",
+      "f1": {
+        "value": 0.502699,
+        "low": 0.440091,
+        "high": 0.591136
+      },
+      "pr_auc": {
+        "value": 0.493872,
+        "low": 0.409302,
+        "high": 0.601853
+      }
+    },
+    {
+      "variant": "all_data_scale_pos_weight",
+      "f1": {
+        "value": 0.03855,
+        "low": 0.026989,
+        "high": 0.074472
+      },
+      "pr_auc": {
+        "value": 0.0175,
+        "low": 0.011455,
+        "high": 0.031429
+      }
+    },
+    {
+      "variant": "all_data_unweighted",
+      "f1": {
+        "value": 0.54331,
+        "low": 0.475596,
+        "high": 0.637384
+      },
+      "pr_auc": {
+        "value": 0.529092,
+        "low": 0.446108,
+        "high": 0.635112
+      }
+    }
+  ],
+  "sanity": {
+    "label_shuffle": {
+      "test_pr_auc": 0.002106,
+      "base_rate": 0.001769,
+      "interpretation": "with shuffled labels PR-AUC should collapse to about the base rate"
+    },
+    "random_split": {
+      "random_split_test_f1": 0.507077,
+      "interpretation": "compare with the temporal test F1; the gap is the optimism a random split would have reported"
+    }
+  },
+  "typology_head": {
+    "test_positives": 1797,
+    "accuracy": 0.5303,
+    "majority_class_accuracy": 0.2549,
+    "macro_f1": 0.3631,
+    "per_class": [
+      {
+        "typology": "BIPARTITE",
+        "support": 74,
+        "precision": 0.2571,
+        "recall": 0.1216,
+        "f1": 0.1651
+      },
+      {
+        "typology": "CYCLE",
+        "support": 109,
+        "precision": 0.3019,
+        "recall": 0.1468,
+        "f1": 0.1975
+      },
+      {
+        "typology": "FAN-IN",
+        "support": 137,
+        "precision": 0.4615,
+        "recall": 0.2628,
+        "f1": 0.3349
+      },
+      {
+        "typology": "FAN-OUT",
+        "support": 140,
+        "precision": 0.6538,
+        "recall": 0.2429,
+        "f1": 0.3542
+      },
+      {
+        "typology": "GATHER-SCATTER",
+        "support": 401,
+        "precision": 0.658,
+        "recall": 0.5661,
+        "f1": 0.6086
+      },
+      {
+        "typology": "RANDOM",
+        "support": 86,
+        "precision": 0.4,
+        "recall": 0.0233,
+        "f1": 0.044
+      },
+      {
+        "typology": "SCATTER-GATHER",
+        "support": 252,
+        "precision": 0.361,
+        "recall": 0.4484,
+        "f1": 0.4
+      },
+      {
+        "typology": "STACK",
+        "support": 140,
+        "precision": 0.2669,
+        "recall": 0.5357,
+        "f1": 0.3563
+      },
+      {
+        "typology": "UNATTRIBUTED",
+        "support": 458,
+        "precision": 0.6945,
+        "recall": 0.9629,
+        "f1": 0.807
+      }
+    ],
+    "note": "evaluated on true laundering transactions only; routing aid, not a detector"
+  },
+  "shap_global": [
+    {
+      "feature": "payment_format_code",
+      "mean_abs_shap": 0.859175
+    },
+    {
+      "feature": "r_age_min",
+      "mean_abs_shap": 0.389878
+    },
+    {
+      "feature": "s_out_n_7d",
+      "mean_abs_shap": 0.386894
+    },
+    {
+      "feature": "s_since_last_out_min",
+      "mean_abs_shap": 0.331784
+    },
+    {
+      "feature": "r_in_n_7d",
+      "mean_abs_shap": 0.278334
+    },
+    {
+      "feature": "s_out_n_1h",
+      "mean_abs_shap": 0.243315
+    },
+    {
+      "feature": "s_payees_1h",
+      "mean_abs_shap": 0.234493
+    },
+    {
+      "feature": "s_payees_24h",
+      "mean_abs_shap": 0.213039
+    },
+    {
+      "feature": "s_payees_7d",
+      "mean_abs_shap": 0.198701
+    },
+    {
+      "feature": "r_since_last_out_min",
+      "mean_abs_shap": 0.186083
+    },
+    {
+      "feature": "log_amount_received",
+      "mean_abs_shap": 0.161931
+    },
+    {
+      "feature": "self_transfer",
+      "mean_abs_shap": 0.147343
+    },
+    {
+      "feature": "s_since_last_in_min",
+      "mean_abs_shap": 0.121658
+    },
+    {
+      "feature": "r_since_last_in_min",
+      "mean_abs_shap": 0.111565
+    },
+    {
+      "feature": "log_amount_paid",
+      "mean_abs_shap": 0.10084
+    },
+    {
+      "feature": "currency_received_code",
+      "mean_abs_shap": 0.092424
+    },
+    {
+      "feature": "s_payers_7d",
+      "mean_abs_shap": 0.090704
+    },
+    {
+      "feature": "weekday",
+      "mean_abs_shap": 0.086614
+    },
+    {
+      "feature": "cross_bank",
+      "mean_abs_shap": 0.085298
+    },
+    {
+      "feature": "s_age_min",
+      "mean_abs_shap": 0.082681
+    },
+    {
+      "feature": "currency_paid_code",
+      "mean_abs_shap": 0.073719
+    },
+    {
+      "feature": "hour",
+      "mean_abs_shap": 0.071591
+    },
+    {
+      "feature": "s_out_n_24h",
+      "mean_abs_shap": 0.064426
+    },
+    {
+      "feature": "r_in_n_24h",
+      "mean_abs_shap": 0.056747
+    },
+    {
+      "feature": "r_in_n_1h",
+      "mean_abs_shap": 0.055098
+    },
+    {
+      "feature": "r_out_n_7d",
+      "mean_abs_shap": 0.05425
+    },
+    {
+      "feature": "s_in_n_24h",
+      "mean_abs_shap": 0.054154
+    },
+    {
+      "feature": "r_payers_24h",
+      "mean_abs_shap": 0.052278
+    },
+    {
+      "feature": "r_payers_7d",
+      "mean_abs_shap": 0.043729
+    },
+    {
+      "feature": "s_in_n_7d",
+      "mean_abs_shap": 0.042252
+    },
+    {
+      "feature": "s_payers_24h",
+      "mean_abs_shap": 0.033729
+    },
+    {
+      "feature": "r_payees_7d",
+      "mean_abs_shap": 0.0326
+    },
+    {
+      "feature": "r_out_n_24h",
+      "mean_abs_shap": 0.031015
+    },
+    {
+      "feature": "cross_currency",
+      "mean_abs_shap": 0.019164
+    },
+    {
+      "feature": "r_payers_1h",
+      "mean_abs_shap": 0.016044
+    },
+    {
+      "feature": "s_in_n_1h",
+      "mean_abs_shap": 0.012014
+    },
+    {
+      "feature": "r_payees_24h",
+      "mean_abs_shap": 0.00891
+    },
+    {
+      "feature": "cycle_found",
+      "mean_abs_shap": 0.001531
+    },
+    {
+      "feature": "r_out_n_1h",
+      "mean_abs_shap": 0.001503
+    },
+    {
+      "feature": "s_payers_1h",
+      "mean_abs_shap": 0.001112
+    },
+    {
+      "feature": "cycle_edges",
+      "mean_abs_shap": 0.000329
+    },
+    {
+      "feature": "r_payees_1h",
+      "mean_abs_shap": 2.4e-05
+    },
+    {
+      "feature": "log_fx_ratio",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "feature": "round_amount",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "latency": {
+    "rows": 10000,
+    "median_ms": 75.14,
+    "per_10k_rows_ms": 75.14
+  },
+  "artifacts": {
+    "champion": "D:/01_Projects/Archive/Verita/verita-v2/artifacts/hi_small/detect/champion.txt",
+    "typology": "D:/01_Projects/Archive/Verita/verita-v2/artifacts/hi_small/detect/typology.txt",
+    "scores": "D:/01_Projects/Archive/Verita/verita-v2/data/processed/hi_small/scores.parquet",
+    "registry": "D:/01_Projects/Archive/Verita/verita-v2/artifacts/hi_small/detect/registry.json"
+  },
+  "timings": {
+    "hpo": 2143.75,
+    "models": 471.08,
+    "seeds": 948.48,
+    "ablation": 1175.72,
+    "imbalance": 456.76,
+    "sanity": 161.98,
+    "typology_head": 8.33,
+    "shap": 8.88,
+    "latency": 0.47,
+    "artifacts": 71.35
+  }
+}
