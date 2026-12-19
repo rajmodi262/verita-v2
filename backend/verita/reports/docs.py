@@ -92,7 +92,7 @@ Synthetic data only: {{ m.synthetic_data_notice }}
 Where it is weak: bulk-day F1 is {{ bulk.f1 | ci }}; per-typology recall ranges from
 {{ worst.recall | ci }} ({{ worst.typology }}) to {{ best.recall | ci }} ({{ best.typology }});
 the 95% recall guarantee would need {{ need_max }} analysts on the busiest replay day. Full
-report: [reports/EVAL_REPORT.md](reports/EVAL_REPORT.md) · [MODEL_CARD.md](MODEL_CARD.md).
+report: [reports/EVAL_REPORT.md](../reports/EVAL_REPORT.md) · [MODEL_CARD.md](../MODEL_CARD.md).
 
 <sub>metrics.json schema {{ m.schema_version }}, built at commit `{{ m.git_sha }}`.</sub>
 """
@@ -344,7 +344,7 @@ def splice_readme(readme: str, block: str) -> str:
 
 def targets(root: Path = REPO_ROOT) -> dict[Path, str]:
     return {
-        root / "README.md": "readme",
+        root / "docs" / "FULL_README.md": "readme",
         root / "MODEL_CARD.md": "model_card",
         root / "reports" / "EVAL_REPORT.md": "eval_report",
     }
@@ -352,7 +352,7 @@ def targets(root: Path = REPO_ROOT) -> dict[Path, str]:
 
 def rendered(m: dict[str, Any], root: Path = REPO_ROOT) -> dict[Path, str]:
     """What every generated document should contain, given the metrics."""
-    readme_path = root / "README.md"
+    readme_path = root / "docs" / "FULL_README.md"
     return {
         readme_path: splice_readme(readme_path.read_text(encoding="utf-8"), render_readme_block(m)),
         root / "MODEL_CARD.md": render_model_card(m),
