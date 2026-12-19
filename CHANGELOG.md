@@ -22,8 +22,6 @@ versions follow [Semantic Versioning](https://semver.org/). Measured results liv
   threshold tuned on the train split only, lift-weighted alert score, tuned conditions and per-rule
   test hits in the eval report; `verita detect rules` re-tunes it without retraining the champion.
   Replaces the six-rule count that barely beat chance.
-- **`docs/DEFEND_IT.md`:** 40 interview questions a financial-crime panel would ask, each
-  with a model answer and the file:line that implements it. Results are referenced, never typed.
 - **Model governance (model risk management):** model lifecycle (candidate → approved →
   champion → retired/rejected), policy gates in `configs/model_policy.yaml` (discrimination,
   beats the incumbent, seed stability, calibration, label-shuffle leakage, drift with a volume
