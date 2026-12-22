@@ -31,6 +31,112 @@ docker compose -f deploy/docker-compose.yml run --rm api verita users seed-demo
 
 On Windows, open `Start Verita.bat`.
 
+## Data model
+
+The main tables. A signed case can always be traced back to its evidence.
+
+```mermaid
+erDiagram
+  users ||--o{ model_versions : has
+  model_versions ||--o{ alerts : has
+  alerts ||--o{ alert_reasons : has
+  alerts ||--o{ dispositions : has
+  users ||--o{ dispositions : has
+  users ||--o{ cases : has
+  alerts ||--o{ case_alerts : has
+  cases ||--o{ case_alerts : has
+  cases ||--o{ case_evidence : has
+  cases ||--o{ narratives : has
+  users ||--o{ narratives : has
+  cases ||--o{ verifications : has
+  narratives ||--o{ verifications : has
+  cases ||--o{ case_events : has
+  users ||--o{ case_events : has
+  cases ||--o{ signatures : has
+  users ||--o{ signatures : has
+  users {
+    integer id
+    string username
+    string role
+    integer failed_logins
+    utcdatetime locked_until
+  }
+  model_versions {
+    integer id
+    string name
+    string dataset
+    string git_revision
+    string champion_sha256
+  }
+  alerts {
+    integer id
+    int model_version_id
+    string account_id
+    date alert_date
+    float score
+  }
+  alert_reasons {
+    integer id
+    int alert_id
+    integer rank
+    string feature
+    float value
+  }
+  dispositions {
+    integer id
+    int alert_id
+    int user_id
+    string action
+    string reason_code
+  }
+  cases {
+    integer id
+    string title
+    string state
+    int created_by
+    integer current_narrative_id
+  }
+  case_alerts {
+    int case_id
+    int alert_id
+  }
+  case_evidence {
+    int case_id
+    string evidence_id
+    string kind
+    json payload
+    string leaf_hash
+  }
+  narratives {
+    integer id
+    int case_id
+    integer version
+    string mode
+    string provider
+  }
+  verifications {
+    integer id
+    int case_id
+    int narrative_id
+    boolean passed
+    json report
+  }
+  case_events {
+    integer id
+    int case_id
+    integer seq
+    string type
+    int actor_id
+  }
+  signatures {
+    int case_id
+    string merkle_root
+    string key_id
+    string signature
+    int signed_by
+  }
+```
+
 ## Limits
 
 - **Synthetic data only.** It shows that the method works, not how it does on a real bank's customers.
