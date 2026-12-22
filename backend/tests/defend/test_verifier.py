@@ -32,6 +32,15 @@ def kinds(text):
             [("date", "2022-09-08"), ("date", "2022-09-08"), ("date", "2022-09-09")],
         ),
         ("in 35 minutes then 6.0 days", [("duration", 35.0), ("duration", 8640.0)]),
+        # digit grouping: comma, and the no-break spaces LLMs write
+        ("over 9,305.0 minutes", [("duration", 9305.0)]),
+        ("over 9\u202f305.0 minutes", [("duration", 9305.0)]),
+        ("9\u202f612\u202fEuro", [("amount", 9612.0)]),
+        ("1\u00a0234 payments", [("count", 1234.0)]),
+        (
+            "scatter\u2011gather on 2022\u201109\u201104",
+            [("typology", "SCATTER-GATHER"), ("date", "2022-09-04")],
+        ),
         ("account 8000EBD30 at bank 70", [("account", "8000EBD30"), ("bank", "70")]),
         (
             "a fan out then a GATHER-SCATTER",
@@ -92,7 +101,7 @@ def test_offline_narrative_verifies_cleanly(evidence):
     report = verify(offline_sentences(evidence), evidence)
     assert report.passed, report.to_dict()
     assert all(report.coverage.values())
-    assert report.to_dict()["verifier_version"] == "1.0.0"
+    assert report.to_dict()["verifier_version"] == "1.0.1"
 
 
 def test_rounded_amounts_pass_and_wrong_ones_fail(evidence):

@@ -124,7 +124,7 @@ _COUNT_RE = re.compile(
     re.IGNORECASE,
 )
 _DURATION_RE = re.compile(
-    r"(?<![\w.])(?P<num>\d+(?:\.\d+)?)\s?(?P<unit>minutes?|mins?|hours?|hrs?|h|days?)\b",
+    r"(?<![\w.])(?P<num>" + _NUMBER + r")\s?(?P<unit>minutes?|mins?|hours?|hrs?|h|days?)\b",
     re.IGNORECASE,
 )
 _UNIT_MINUTES = {"m": 1.0, "h": 60.0, "d": 1440.0}
@@ -311,8 +311,20 @@ def _percents(text: str) -> list[Claim]:
     return out
 
 
+# LLMs group digits with no-break/thin spaces ("9\u202f305") and join words with typographic
+# hyphens ("scatter\u2011gather"). Both swaps keep the length, so claim spans stay valid.
+_SPACE_GROUP = re.compile(r"(?<![\w.,])\d{1,3}(?:[\u00a0\u2009\u202f]\d{3})+(?!\d)")
+_HYPHENS = str.maketrans("\u2010\u2011", "--")
+
+
+def _plain(text: str) -> str:
+    grouped = _SPACE_GROUP.sub(lambda m: re.sub(r"[\u00a0\u2009\u202f]", ",", m.group(0)), text)
+    return grouped.translate(_HYPHENS)
+
+
 def extract(text: str) -> list[Claim]:
     """Every checkable claim in ``text``, left to right."""
+    text = _plain(text)
     amounts = _amounts(text)
     dates = _dates(text)
     durations = _durations(text)

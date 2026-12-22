@@ -26,7 +26,7 @@ from typing import Any
 from verita.defend.claims import Claim, extract
 from verita.defend.evidence import facts
 
-VERIFIER_VERSION = "1.0.0"
+VERIFIER_VERSION = "1.0.1"
 SECTIONS = ("who", "what", "when", "where", "why", "how")
 AMOUNT_TOLERANCE = 0.005
 PERCENT_FLOOR = 0.5
